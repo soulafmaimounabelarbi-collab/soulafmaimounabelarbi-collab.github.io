@@ -1,0 +1,7 @@
+# local / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+_preview_test.html
+_t.html
+_wrap.html

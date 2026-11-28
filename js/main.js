@@ -1,0 +1,93 @@
+(() => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- nav: shadow on scroll + mobile menu ---------- */
+  const nav = document.getElementById('nav');
+  const burger = document.getElementById('burger');
+  const links = document.querySelectorAll('.nav__links a');
+
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 10);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const closeMenu = () => {
+    nav.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', 'Open menu');
+  };
+  burger.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  links.forEach(a => a.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+  /* ---------- project filters ---------- */
+  const filterBtns = document.querySelectorAll('.filter');
+  const cards = document.querySelectorAll('#projectGrid .project');
+  filterBtns.forEach(btn => btn.addEventListener('click', () => {
+    const wanted = btn.dataset.filter.split(' ');
+    filterBtns.forEach(b => {
+      b.classList.toggle('is-active', b === btn);
+      b.setAttribute('aria-pressed', String(b === btn));
+    });
+    cards.forEach(card => {
+      const cats = card.dataset.cat.split(' ');
+      const show = wanted.includes('all') || wanted.some(w => cats.includes(w));
+      card.classList.toggle('is-hidden', !show);
+      if (show) card.classList.add('in');
+    });
+  }));
+
+  /* ---------- counters ---------- */
+  const runCount = el => {
+    const end = parseFloat(el.dataset.count);
+    if (reduceMotion) { el.textContent = end; return; }
+    const dur = 1200, t0 = performance.now();
+    const tick = t => {
+      const p = Math.min((t - t0) / dur, 1);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+
+  /* ---------- reveal on scroll, counters, active nav link ---------- */
+  const revealEls = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    revealEls.forEach(el => el.classList.add('in'));
+    return;
+  }
+
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add('in');
+      obs.unobserve(en.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => io.observe(el));
+
+  const co = new IntersectionObserver((entries, obs) => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      runCount(en.target);
+      obs.unobserve(en.target);
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll('[data-count]').forEach(el => co.observe(el));
+
+  const sections = [...links].map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(s => spy.observe(s));
+
+})();
+
+/* ---------- footer year ---------- */
+document.getElementById('year').textContent = new Date().getFullYear();
