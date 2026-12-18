@@ -157,7 +157,7 @@
     "visible": true,
     "kicker": "Real projects from my GitHub",
     "title": "Selected projects",
-    "intro": "Websites, desktop software, mobile apps and APIs I've built. Filter by type, then open the code or the live demo.",
+    "intro": "Websites, desktop software, mobile apps and APIs I've built. Filter by type to explore them.",
     "featured": {
       "visible": true,
       "label": "Project 01",
@@ -172,7 +172,7 @@
         "**Shared core** and end-to-end sync tests"
       ],
       "linkLabel": "View on GitHub ↗",
-      "linkUrl": "https://github.com/soulafmaimounabelarbi-collab/el-moyaser",
+      "linkUrl": "",
       "image1": "images/elmoyaser-desktop.jpg",
       "image1Alt": "El Moyaser desktop app: shop dashboard with sales, repairs and stock",
       "image2": "images/elmoyaser-phone.jpg",
@@ -247,9 +247,9 @@
         "categories": "web",
         "initials": "CD",
         "image": "images/clubdz.jpg",
-        "codeUrl": "https://github.com/soulafmaimounabelarbi-collab/clubdz",
+        "codeUrl": "",
         "liveUrl": "",
-        "privateNote": "",
+        "privateNote": "🔒 Private repo",
         "id": "d0821baa20"
       },
       {
@@ -260,9 +260,9 @@
         "categories": "web backend mobile",
         "initials": "SB",
         "image": "",
-        "codeUrl": "https://github.com/soulafmaimounabelarbi-collab/smartbuild-ai",
+        "codeUrl": "",
         "liveUrl": "",
-        "privateNote": "",
+        "privateNote": "🔒 Private repo",
         "id": "5bc13682c9"
       },
       {
@@ -273,9 +273,9 @@
         "categories": "web backend",
         "initials": "IC",
         "image": "images/idea-cafe.jpg",
-        "codeUrl": "https://github.com/soulafmaimounabelarbi-collab/idea-cafe",
+        "codeUrl": "",
         "liveUrl": "",
-        "privateNote": "",
+        "privateNote": "🔒 Private repo",
         "id": "ad4fb1ce13"
       },
       {
@@ -286,9 +286,9 @@
         "categories": "web",
         "initials": "DG",
         "image": "images/work-2.jpg",
-        "codeUrl": "https://github.com/soulafmaimounabelarbi-collab/games",
+        "codeUrl": "",
         "liveUrl": "",
-        "privateNote": "",
+        "privateNote": "🔒 Private repo",
         "id": "f1fe9b8062"
       },
       {
@@ -299,9 +299,9 @@
         "categories": "backend",
         "initials": "HB",
         "image": "",
-        "codeUrl": "https://github.com/soulafmaimounabelarbi-collab/hotel-booking-api",
+        "codeUrl": "",
         "liveUrl": "",
-        "privateNote": "",
+        "privateNote": "🔒 Private repo",
         "id": "ee8f87ac70"
       },
       {
@@ -312,9 +312,9 @@
         "categories": "python web",
         "initials": "DD",
         "image": "images/deepfake-detector.jpg",
-        "codeUrl": "https://github.com/soulafmaimounabelarbi-collab/deepfake-detector",
+        "codeUrl": "",
         "liveUrl": "",
-        "privateNote": "",
+        "privateNote": "🔒 Private repo",
         "id": "f9633c2004"
       },
       {
@@ -325,23 +325,23 @@
         "categories": "web",
         "initials": "SC",
         "image": "images/scratch-course.jpg",
-        "codeUrl": "https://github.com/soulafmaimounabelarbi-collab/scratch-course-landing",
+        "codeUrl": "",
         "liveUrl": "",
-        "privateNote": "",
+        "privateNote": "🔒 Private repo",
         "id": "1e89c259e8"
       }
     ],
     "moreLabel": "See all my repositories on GitHub ↗",
-    "moreUrl": "https://github.com/soulafmaimounabelarbi-collab/?tab=repositories"
+    "moreUrl": ""
   },
   "highlights": {
     "visible": true,
     "title": "GitHub highlights",
     "stats": [
       {
-        "label": "Public repos",
-        "value": 18,
-        "caption": "projects you can explore"
+        "label": "Repositories",
+        "value": 23,
+        "caption": "projects on my GitHub"
       },
       {
         "label": "Platforms",
