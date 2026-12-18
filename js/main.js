@@ -102,16 +102,29 @@ document.querySelectorAll('.msg__form').forEach(form => {
     e.preventDefault();
     if (!form.reportValidity()) return;
     const data = Object.fromEntries(new FormData(form));
+    const ok = () => { form.reset(); say(form.dataset.ok || 'Thank you! Your message was sent.', 'ok'); };
+    // hidden field filled in: a spam bot, pretend it worked
+    if (data.website) return ok();
+    delete data.website;
+    const endpoint = form.dataset.endpoint;
+    // FormSubmit (formsubmit.co) emails the message: give it a clear subject and layout
+    if (/^https:\/\/formsubmit\.co\//i.test(endpoint)) {
+      Object.assign(data, {
+        _subject: `New collaboration request from ${data.name}${data.type ? ' (' + data.type + ')' : ''}`,
+        _template: 'table',
+      });
+    }
     btn.disabled = true;
     say('Sending…');
     try {
-      const res = await fetch(form.dataset.endpoint, {
+      const res = await fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(data),
       });
       const out = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(out.error || 'failed');
+      // FormSubmit answers { success: "false", message } when it refuses a message
+      if (!res.ok || String(out.success) === 'false') throw new Error(out.error || 'failed');
       form.reset();
       say(form.dataset.ok || 'Thank you! Your message was sent.', 'ok');
     } catch (err) {

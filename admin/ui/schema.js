@@ -253,7 +253,7 @@ window.SCHEMA = [
       { type: 'heading', label: 'Where messages go' },
       {
         key: 'messages.endpoint', type: 'url', label: 'Server address (advanced)',
-        hint: 'Leave empty while this admin server also serves the site. If the site is on GitHub Pages and the admin runs on your own server, write: https://your-server.com/api/public/messages',
+        hint: 'Where the form sends messages. On GitHub Pages use FormSubmit to get them by email: https://formsubmit.co/ajax/YOUR-CODE (the code is in FormSubmit\'s activation email). Leave empty to receive them in the Messages inbox here, only while this admin server also serves the site.',
       },
     ],
   },

@@ -474,7 +474,7 @@
     "buttonLabel": "Send message",
     "successText": "Thank you! Your message was sent. I will answer you soon.",
     "errorText": "Sorry, the message could not be sent. Please contact me on LinkedIn or Instagram.",
-    "endpoint": ""
+    "endpoint": "https://formsubmit.co/ajax/soulefbelarbi5@gmail.com"
   },
   "contact": {
     "visible": true,
