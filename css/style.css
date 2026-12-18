@@ -637,3 +637,51 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .collage__c { left: 8%; width: 62%; }
   .steps { flex-direction: column; align-items: flex-start; }
 }
+
+/* =========================================================
+   COLLABORATION MESSAGE FORM
+   ========================================================= */
+.msg {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+  padding: clamp(28px, 4.5vw, 52px);
+  border-radius: var(--r-lg);
+  background: var(--cream-2);
+  border: 1.5px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.msg__text .h2 { margin: 10px 0 14px; }
+.msg__text > p:not(.kicker) { color: var(--muted); max-width: 400px; }
+.msg__form { display: grid; gap: 16px; }
+.msg__row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.msg__field { display: grid; gap: 6px; font-size: .85rem; font-weight: 600; color: var(--maroon); }
+.msg__field input, .msg__field select, .msg__field textarea {
+  width: 100%; font: 400 .95rem/1.5 var(--f-sans); color: var(--ink);
+  background: #fff; border: 1.5px solid var(--line); border-radius: var(--r-sm);
+  padding: 12px 14px; transition: border-color .2s, box-shadow .2s;
+}
+.msg__field textarea { resize: vertical; min-height: 130px; }
+.msg__field select {
+  appearance: none; padding-right: 40px; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--maroon) 50%), linear-gradient(135deg, var(--maroon) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 55%, calc(100% - 15px) 55%;
+  background-size: 5px 5px; background-repeat: no-repeat;
+}
+.msg__field input:focus, .msg__field select:focus, .msg__field textarea:focus {
+  outline: none; border-color: var(--maroon); box-shadow: 0 0 0 3px rgba(106,27,27,.12);
+}
+.msg__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.msg__send { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.msg__send .btn:disabled { opacity: .6; cursor: wait; transform: none; }
+.msg__status { font-size: .9rem; color: var(--muted); }
+.msg__status.is-ok { color: #2f6b3a; font-weight: 500; }
+.msg__status.is-err { color: #a3242a; }
+
+@media (max-width: 860px) {
+  .msg { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .msg__row { grid-template-columns: 1fr; }
+}

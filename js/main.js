@@ -89,5 +89,38 @@
 
 })();
 
+/* ---------- collaboration message form ---------- */
+document.querySelectorAll('.msg__form').forEach(form => {
+  const status = form.querySelector('.msg__status');
+  const btn = form.querySelector('button[type="submit"]');
+  const say = (msg, kind) => {
+    status.textContent = msg;
+    status.className = 'msg__status' + (kind ? ' is-' + kind : '');
+  };
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const data = Object.fromEntries(new FormData(form));
+    btn.disabled = true;
+    say('Sending…');
+    try {
+      const res = await fetch(form.dataset.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(out.error || 'failed');
+      form.reset();
+      say(form.dataset.ok || 'Thank you! Your message was sent.', 'ok');
+    } catch (err) {
+      const reason = err.message && err.message !== 'failed' && !/fetch|network/i.test(err.message) ? err.message + ' ' : '';
+      say(reason + (form.dataset.err || 'The message could not be sent.'), 'err');
+    }
+    btn.disabled = false;
+  });
+});
+
 /* ---------- footer year ---------- */
 document.getElementById('year').textContent = new Date().getFullYear();

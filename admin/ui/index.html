@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Portfolio admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- ============ login / first-time setup ============ -->
+<div class="gate" id="gate" hidden>
+  <form class="gate__card" id="gateForm" autocomplete="on">
+    <p class="gate__logo">Portfolio<span>.</span> admin</p>
+    <h1 id="gateTitle">Welcome back</h1>
+    <p class="gate__text" id="gateText">Enter your password to manage your portfolio.</p>
+    <input type="text" name="username" value="admin" autocomplete="username" hidden>
+    <label class="field">
+      <span class="field__label">Password</span>
+      <input type="password" id="gatePassword" required minlength="8" autocomplete="current-password">
+    </label>
+    <label class="field" id="gateConfirmWrap" hidden>
+      <span class="field__label">Repeat password</span>
+      <input type="password" id="gateConfirm" minlength="8" autocomplete="new-password">
+    </label>
+    <p class="gate__error" id="gateError" role="alert"></p>
+    <button class="btn btn--primary btn--block" type="submit" id="gateBtn">Log in</button>
+  </form>
+</div>
+
+<!-- ============ app ============ -->
+<div class="app" id="app" hidden>
+  <aside class="side" id="side">
+    <a class="side__logo" href="/" target="_blank" rel="noopener">Portfolio<span>.</span><small>admin</small></a>
+    <nav class="side__nav" id="sideNav" aria-label="Sections"></nav>
+    <div class="side__group">
+      <p class="side__title">Manage</p>
+      <nav class="side__nav" id="toolNav" aria-label="Tools">
+        <button type="button" data-page="inbox"><i>✉</i>Messages<b class="count" id="unreadCount" hidden></b></button>
+        <button type="button" data-page="images"><i>▣</i>Images</button>
+        <button type="button" data-page="backups"><i>↺</i>Backups</button>
+        <button type="button" data-page="publish"><i>⇪</i>Publish</button>
+        <button type="button" data-page="account"><i>⚿</i>Account</button>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="bar">
+      <button class="bar__menu" id="menuBtn" type="button" aria-label="Open sections menu">☰</button>
+      <div class="bar__title">
+        <h1 id="pageTitle">…</h1>
+        <span class="status" id="status">All changes saved</span>
+      </div>
+      <div class="bar__actions">
+        <button class="btn btn--ghost" id="previewBtn" type="button" aria-pressed="false">Live preview</button>
+        <a class="btn btn--ghost" href="/" target="_blank" rel="noopener">View site ↗</a>
+        <button class="btn btn--ghost" id="discardBtn" type="button" disabled>Discard</button>
+        <button class="btn btn--primary" id="saveBtn" type="button" disabled title="Ctrl + S">Save</button>
+      </div>
+    </header>
+
+    <div class="work">
+      <section class="page" id="page"></section>
+      <aside class="preview" id="preview" hidden>
+        <div class="preview__bar">
+          <span>Preview: not published until you save</span>
+          <div class="preview__sizes" role="group" aria-label="Preview size">
+            <button type="button" data-w="100%" class="is-on">Desktop</button>
+            <button type="button" data-w="390px">Phone</button>
+          </div>
+        </div>
+        <div class="preview__stage"><iframe id="previewFrame" title="Site preview"></iframe></div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- image library picker -->
+<dialog class="modal" id="picker">
+  <form method="dialog" class="modal__box">
+    <header class="modal__head">
+      <h2>Choose an image</h2>
+      <button class="btn btn--ghost btn--sm" value="cancel">Close</button>
+    </header>
+    <div class="gallery gallery--pick" id="pickerGrid"></div>
+  </form>
+</dialog>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="schema.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

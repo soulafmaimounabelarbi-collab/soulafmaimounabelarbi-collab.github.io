@@ -5,3 +5,8 @@ Thumbs.db
 _preview_test.html
 _t.html
 _wrap.html
+
+# admin panel
+node_modules/
+.admin/
+*.tmp

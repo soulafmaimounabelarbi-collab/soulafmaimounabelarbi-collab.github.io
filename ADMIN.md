@@ -1,0 +1,86 @@
+# Portfolio admin panel
+
+Manage all the content of the portfolio (texts, projects, images, links, sections) from a web panel. No code editing needed.
+
+## Start it
+
+```bash
+npm install      # first time only
+npm start
+```
+
+- Site: http://localhost:8080/
+- Admin: http://localhost:8080/admin
+
+The first time you open `/admin` it asks you to create a password. The password is stored hashed in `.admin/credentials.json`. That folder is git-ignored and never published.
+
+## What you can manage
+
+| Page | What it controls |
+| --- | --- |
+| Site & SEO | Tab title, Google description, share image, logo, header button, menu links |
+| Social links | GitHub / Instagram / LinkedIn… and where each one appears |
+| Hero, About me, What I build, Projects, GitHub highlights, Collaborate, Contact, Footer | Every text, image, list and button of that section, plus a switch to hide the section |
+| Projects (cards) | **Add project** form, Edit, Hide/Show, move up/down, Delete with Undo. Each action is saved on the site immediately (with a backup), so there's no Save button to press |
+| Message form | Texts, field labels and collaboration types of the request form on the site |
+| Messages | Inbox of collaboration requests: read, star, archive, delete, reply by email. The sidebar shows how many are unread |
+| Images | Upload (drag & drop), browse, copy path and delete pictures in `/images` |
+| Backups | Every save keeps a copy (last 30). Restore any of them in one click |
+| Publish | Commit the site files and push them to GitHub |
+| Account | Change password, log out |
+
+**Live preview** shows your changes next to the form before you save.
+**Save** (or Ctrl + S) writes `data/content.json` and rebuilds `index.html`.
+
+In text fields marked as rich, `**word**` makes a word bold and Enter makes a new line.
+
+## How it works
+
+```
+data/content.json   all the content (edited by the admin)
+admin/lib/render.js turns content.json into index.html
+index.html          generated: don't edit it by hand, your changes would be overwritten
+admin/              the admin server (Express) and panel (admin/ui)
+css/, js/, images/  the site's design and pictures (unchanged)
+```
+
+The public site stays a plain static page, so it can be hosted for free on GitHub Pages, Netlify or Vercel. Only you run the admin on your computer, then press **Publish**.
+
+### Projects API (used by the admin, login required)
+
+| Method | Path | Does |
+| --- | --- | --- |
+| GET | `/api/projects` | List the project cards |
+| POST | `/api/projects` | Add one: `{ "project": { "title": "…", … }, "position": 0 }` |
+| PUT | `/api/projects/:id` | Edit one (send only the fields that change) |
+| DELETE | `/api/projects/:id` | Delete one (the response holds it, so it can be restored) |
+| POST | `/api/projects/reorder` | New order: `{ "ids": ["…", "…"] }` |
+
+The server validates everything: a title is required and must be unique, links must be `http(s)://`, and images must come from `images/`.
+
+`npm run build` rebuilds `index.html` from `content.json` without starting the server.
+
+## Collaboration messages
+
+Visitors fill in the form on the site and the message is saved by the admin server in `.admin/messages.json`. That file is private: git-ignored and never published. Spam protection: a hidden bot trap, at most 5 messages per visitor every 15 minutes, and only your own site may post to the form.
+
+**Important:** a message can only arrive if visitors can reach the admin server.
+- While you test on your computer, it works at http://localhost:8080.
+- If the site is on GitHub Pages and the admin only runs on your computer, the form can't deliver. It then shows the error text, which asks people to use LinkedIn or Instagram. To receive messages online, run the admin on a server (see below). Then put `https://your-server.com/api/public/messages` in **Message form → Server address**.
+
+## Going live with GitHub Pages
+
+1. Create a GitHub repository (e.g. `soulafmaimounabelarbi-collab.github.io`).
+2. `git remote add origin https://github.com/USER/REPO.git`
+3. On GitHub: Settings → Pages → deploy from the `main` branch.
+4. In the admin, open **Publish** and press **Publish now**.
+
+## Running the admin on a server (optional)
+
+To edit from anywhere (phone, other computer), run it on a VPS behind HTTPS:
+
+```bash
+HOST=0.0.0.0 PORT=8080 ADMIN_PASSWORD='a-long-password' ADMIN_SECRET='random-string' TRUST_PROXY=1 npm start
+```
+
+Put nginx (or similar) with HTTPS in front of it. First-time password setup from the browser only works on localhost, so on a server use `ADMIN_PASSWORD`.

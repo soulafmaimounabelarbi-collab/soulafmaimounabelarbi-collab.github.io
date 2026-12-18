@@ -1,0 +1,502 @@
+{
+  "site": {
+    "title": "Soulef Maimouna Belarbi — Web, Mobile & Software Developer",
+    "description": "Soulef Maimouna Belarbi, web, mobile and software developer from Algeria. Projects, services and collaboration.",
+    "ogDescription": "Websites, mobile apps and desktop software. See my projects and let's collaborate.",
+    "url": "https://soulafmaimounabelarbi-collab.github.io/",
+    "ogImage": "images/portrait.png",
+    "themeColor": "#fdf5e4",
+    "lang": "en",
+    "logo": "Soulef",
+    "ctaLabel": "Let's collab",
+    "ctaHref": "#contact",
+    "nav": [
+      {
+        "label": "About Me",
+        "href": "#about"
+      },
+      {
+        "label": "What I Build",
+        "href": "#build"
+      },
+      {
+        "label": "Projects",
+        "href": "#work"
+      },
+      {
+        "label": "Collaborate",
+        "href": "#collab"
+      },
+      {
+        "label": "Contact",
+        "href": "#contact"
+      }
+    ]
+  },
+  "social": [
+    {
+      "name": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/soulafmaimounabelarbi-collab",
+      "handle": "soulafmaimounabelarbi-collab",
+      "inHero": true,
+      "inContact": true
+    },
+    {
+      "name": "Instagram",
+      "icon": "instagram",
+      "url": "https://www.instagram.com/soulaf.space/",
+      "handle": "@soulaf.space",
+      "inHero": true,
+      "inContact": true
+    },
+    {
+      "name": "LinkedIn",
+      "icon": "linkedin",
+      "url": "https://www.linkedin.com/in/belarbi-soulaf-maimouna-49a042345/",
+      "handle": "Belarbi Soulaf Maimouna",
+      "inHero": true,
+      "inContact": true
+    }
+  ],
+  "hero": {
+    "kicker": "Web · Mobile · Software Developer",
+    "heading": "Clean code.\nBeautiful apps.\nIdeas that work.",
+    "lead": "Hi, I'm **Soulef**, a developer from Algeria who turns ideas into websites, mobile apps and desktop software that people love to use.",
+    "primaryLabel": "Explore my work",
+    "primaryHref": "#work",
+    "secondaryLabel": "Let's collaborate",
+    "secondaryHref": "#collab",
+    "image": "images/portrait.png",
+    "imageAlt": "Portrait of Soulef Maimouna Belarbi",
+    "chips": [
+      {
+        "icon": "code",
+        "label": "Web apps"
+      },
+      {
+        "icon": "phone",
+        "label": "Mobile apps"
+      },
+      {
+        "icon": "desktop",
+        "label": "Desktop software"
+      }
+    ]
+  },
+  "about": {
+    "visible": true,
+    "kicker": "A little about me",
+    "heading": "Creative by nature,\ndeveloper by heart.",
+    "paragraphs": [
+      "I'm **Soulef Maimouna Belarbi**, a web, mobile and software developer. I build complete products with a **clean interface**, a **solid back-end**, and apps that run on the web, on phones and on desktop.",
+      "I hold a Licence in Computer Science and I'm in the first year of my Master's degree."
+    ],
+    "sign": "Let's bring your idea to life.",
+    "image": "images/about.jpg",
+    "imageAlt": "Soulef holding a laptop showing a programming quiz",
+    "educationTitle": "Education",
+    "education": [
+      {
+        "status": "In progress",
+        "title": "Master's degree · Year 1"
+      },
+      {
+        "status": "Completed",
+        "title": "Licence in Computer Science"
+      }
+    ],
+    "skillsTitle": "Skills",
+    "skills": [
+      {
+        "title": "Web development",
+        "detail": "React, TypeScript, Node.js, Django"
+      },
+      {
+        "title": "Mobile & desktop",
+        "detail": "React Native, Expo, Electron"
+      }
+    ],
+    "toolsTitle": "Tools",
+    "tools": [
+      "JS",
+      "TS",
+      "React",
+      "Node",
+      "Python",
+      "SQL",
+      "Git",
+      "Docker"
+    ]
+  },
+  "build": {
+    "visible": true,
+    "title": "What I build",
+    "image": "images/build.png",
+    "imageAlt": "Soulef Maimouna Belarbi",
+    "cards": [
+      {
+        "title": "Web Apps",
+        "text": "Websites, dashboards and full-stack platforms."
+      },
+      {
+        "title": "Mobile Apps",
+        "text": "Android & iOS with React Native and Expo."
+      },
+      {
+        "title": "Desktop Software",
+        "text": "Electron programs for shops and small businesses."
+      },
+      {
+        "title": "Sync & APIs",
+        "text": "Servers that keep every device in sync."
+      }
+    ]
+  },
+  "projects": {
+    "visible": true,
+    "kicker": "Real projects from my GitHub",
+    "title": "Selected projects",
+    "intro": "Websites, desktop software, mobile apps and APIs I've built. Filter by type, then open the code or the live demo.",
+    "featured": {
+      "visible": true,
+      "label": "Project 01",
+      "name": "El Moyaser",
+      "nameAr": "الميسر",
+      "description": "A shop management system: one shop's data on every device. It runs as a Windows program, an Android & iOS app and a website, all kept in sync.",
+      "bullets": [
+        "**Desktop:** Electron program with a Devices & sync screen",
+        "**Mobile:** React Native / Expo app for Android & iOS",
+        "**Web:** the shop manager in any browser",
+        "**Sync server:** Node + SQLite over HTTPS on a VPS",
+        "**Shared core** and end-to-end sync tests"
+      ],
+      "linkLabel": "View on GitHub ↗",
+      "linkUrl": "https://github.com/soulafmaimounabelarbi-collab/el-moyaser",
+      "image1": "images/elmoyaser-desktop.jpg",
+      "image1Alt": "El Moyaser desktop app: shop dashboard with sales, repairs and stock",
+      "image2": "images/elmoyaser-phone.jpg",
+      "image2Alt": "El Moyaser on a phone",
+      "image3": "images/elmoyaser-web.jpg",
+      "image3Alt": "El Moyaser website home page",
+      "note": "Desktop, mobile and web, sharing one core and one database."
+    },
+    "filters": [
+      {
+        "label": "All",
+        "categories": "all"
+      },
+      {
+        "label": "Web",
+        "categories": "web"
+      },
+      {
+        "label": "Desktop & Mobile",
+        "categories": "desktop mobile"
+      },
+      {
+        "label": "Back-end & APIs",
+        "categories": "backend"
+      },
+      {
+        "label": "Python",
+        "categories": "python"
+      }
+    ],
+    "items": [
+      {
+        "visible": true,
+        "title": "ALLAL SCHOOL",
+        "description": "Offline desktop app for a vocational training institute: trainee registration, payments, and A4 forms and receipts printed in one click. Passwords hashed with scrypt.",
+        "tags": "Electron · React · Tailwind · SQLite",
+        "categories": "desktop",
+        "initials": "AS",
+        "image": "images/allal-school.jpg",
+        "codeUrl": "",
+        "liveUrl": "",
+        "privateNote": "🔒 Private · client project"
+      },
+      {
+        "visible": true,
+        "title": "Dirassa",
+        "description": "E-learning platform with student, teacher, parent and admin spaces: courses, exams, attendance, enrollment and payments, with real-time updates.",
+        "tags": "React · Node.js · Express · Socket.io",
+        "categories": "web backend",
+        "initials": "Dr",
+        "image": "images/dirassa.jpg",
+        "codeUrl": "",
+        "liveUrl": "",
+        "privateNote": "🔒 Private repo"
+      },
+      {
+        "visible": true,
+        "title": "ClubDZ",
+        "description": "A platform where university students discover scientific clubs, join them, register for events and chat in real time.",
+        "tags": "Next.js · TypeScript · Supabase",
+        "categories": "web",
+        "initials": "CD",
+        "image": "images/clubdz.jpg",
+        "codeUrl": "https://github.com/soulafmaimounabelarbi-collab/clubdz",
+        "liveUrl": "",
+        "privateNote": ""
+      },
+      {
+        "visible": true,
+        "title": "SmartBuild AI",
+        "description": "SaaS for construction companies: workers' GPS tracking, payroll automation and inventory, with an admin dashboard and a mobile app.",
+        "tags": "NestJS · Prisma · PostgreSQL · Next.js · Flutter",
+        "categories": "web backend mobile",
+        "initials": "SB",
+        "image": "",
+        "codeUrl": "https://github.com/soulafmaimounabelarbi-collab/smartbuild-ai",
+        "liveUrl": "",
+        "privateNote": ""
+      },
+      {
+        "visible": true,
+        "title": "SchoolOS",
+        "description": "Role-aware school management platform with separate spaces for admins, teachers, students and parents.",
+        "tags": "React · Tailwind · Supabase",
+        "categories": "web",
+        "initials": "SO",
+        "image": "images/schoolos.jpg",
+        "codeUrl": "https://github.com/soulafmaimounabelarbi-collab/schoolos",
+        "liveUrl": "",
+        "privateNote": ""
+      },
+      {
+        "visible": true,
+        "title": "Idea Café",
+        "description": "Real-time rooms where people share ideas, post content and chat together. مقهى تبادل الأفكار",
+        "tags": "React · Express · Socket.io · Supabase",
+        "categories": "web backend",
+        "initials": "IC",
+        "image": "images/idea-cafe.jpg",
+        "codeUrl": "https://github.com/soulafmaimounabelarbi-collab/idea-cafe",
+        "liveUrl": "",
+        "privateNote": ""
+      },
+      {
+        "visible": true,
+        "title": "Dev Games",
+        "description": "Browser games for coders: fast typing, find the bug, guess the language, quizzes. Played live at a Quantum Code Club stand.",
+        "tags": "HTML · CSS · JavaScript",
+        "categories": "web",
+        "initials": "DG",
+        "image": "images/work-2.jpg",
+        "codeUrl": "https://github.com/soulafmaimounabelarbi-collab/games",
+        "liveUrl": "",
+        "privateNote": ""
+      },
+      {
+        "visible": true,
+        "title": "Hotel Booking API",
+        "description": "Back-end for hotel booking: hotels, rooms, reservations and payments, protected with JWT authentication.",
+        "tags": "Node.js · Express · MySQL · JWT",
+        "categories": "backend",
+        "initials": "HB",
+        "image": "",
+        "codeUrl": "https://github.com/soulafmaimounabelarbi-collab/hotel-booking-api",
+        "liveUrl": "",
+        "privateNote": ""
+      },
+      {
+        "visible": true,
+        "title": "Deepfake Detector",
+        "description": "Django web app: upload an image and get a deepfake analysis through an AI vision API.",
+        "tags": "Django · Python · REST API",
+        "categories": "python web",
+        "initials": "DD",
+        "image": "images/deepfake-detector.jpg",
+        "codeUrl": "https://github.com/soulafmaimounabelarbi-collab/deepfake-detector",
+        "liveUrl": "",
+        "privateNote": ""
+      },
+      {
+        "visible": true,
+        "title": "Scratch Course",
+        "description": "Landing page, student registration, promo video page and parents' brochure for a kids' Scratch course at Al Nour school.",
+        "tags": "HTML · CSS · JavaScript",
+        "categories": "web",
+        "initials": "SC",
+        "image": "images/scratch-course.jpg",
+        "codeUrl": "https://github.com/soulafmaimounabelarbi-collab/scratch-course-landing",
+        "liveUrl": "",
+        "privateNote": ""
+      },
+      {
+        "visible": true,
+        "title": "StudyBud",
+        "description": "A web app where students create study rooms and talk about topics together.",
+        "tags": "Python · Django",
+        "categories": "python web",
+        "initials": "St",
+        "image": "",
+        "codeUrl": "https://github.com/soulafmaimounabelarbi-collab/studybud",
+        "liveUrl": "",
+        "privateNote": ""
+      },
+      {
+        "visible": true,
+        "title": "Birthday Surprise",
+        "description": "An interactive, animated birthday web experience.",
+        "tags": "React · TypeScript · Vite",
+        "categories": "web",
+        "initials": "BS",
+        "image": "",
+        "codeUrl": "https://github.com/soulafmaimounabelarbi-collab/birthday",
+        "liveUrl": "https://birthday-chi-lilac.vercel.app",
+        "privateNote": ""
+      }
+    ],
+    "moreLabel": "See all my repositories on GitHub ↗",
+    "moreUrl": "https://github.com/soulafmaimounabelarbi-collab/?tab=repositories"
+  },
+  "highlights": {
+    "visible": true,
+    "title": "GitHub highlights",
+    "stats": [
+      {
+        "label": "Public repos",
+        "value": 18,
+        "caption": "projects you can explore"
+      },
+      {
+        "label": "Platforms",
+        "value": 3,
+        "caption": "web, mobile & desktop"
+      },
+      {
+        "label": "Live demos",
+        "value": 3,
+        "caption": "live on Vercel & GitHub Pages"
+      }
+    ],
+    "languagesTitle": "Top languages",
+    "languages": [
+      {
+        "name": "JavaScript",
+        "percent": 69,
+        "color": "#6a1b1b"
+      },
+      {
+        "name": "TypeScript",
+        "percent": 20,
+        "color": "#b06060"
+      },
+      {
+        "name": "HTML",
+        "percent": 4,
+        "color": "#e8a6b3"
+      },
+      {
+        "name": "CSS",
+        "percent": 3,
+        "color": "#8fb2d9"
+      },
+      {
+        "name": "SQL",
+        "percent": 3,
+        "color": "#d4a64a"
+      },
+      {
+        "name": "Python",
+        "percent": 1,
+        "color": "#3a1a1a"
+      }
+    ],
+    "linkLabel": "github.com/soulafmaimounabelarbi-collab ↗",
+    "linkUrl": "https://github.com/soulafmaimounabelarbi-collab"
+  },
+  "collab": {
+    "visible": true,
+    "kicker": "Let's make something together",
+    "title": "Open for sweet collaborations.",
+    "text": "Every project starts with an idea. Tell me yours, and we'll find the best way to build it.",
+    "packs": [
+      {
+        "label": "Collab 01",
+        "title": "Freelance websites",
+        "text": "For businesses, brands and events that need a beautiful website.",
+        "bullets": [
+          "Landing pages & portfolios",
+          "Responsive on every screen",
+          "Put online for you"
+        ],
+        "highlight": false
+      },
+      {
+        "label": "Collab 02",
+        "title": "Apps & software",
+        "text": "For shops and teams that need a mobile app or a desktop program.",
+        "bullets": [
+          "Android & iOS apps",
+          "Desktop management software",
+          "Data synced across devices"
+        ],
+        "highlight": true
+      },
+      {
+        "label": "Collab 03",
+        "title": "Team & open source",
+        "text": "For student projects, hackathons and teams looking for a developer.",
+        "bullets": [
+          "Team & university projects",
+          "Hackathons",
+          "Open-source contributions"
+        ],
+        "highlight": false
+      }
+    ],
+    "steps": [
+      "Send me a message",
+      "We plan it together",
+      "I build & deliver"
+    ]
+  },
+  "messages": {
+    "visible": true,
+    "kicker": "Collaboration request",
+    "title": "Tell me about your idea",
+    "text": "Fill in this short form and your message comes straight to me. I usually answer within 2 days.",
+    "nameLabel": "Your name",
+    "emailLabel": "Your email",
+    "typeLabel": "Type of collaboration",
+    "types": [
+      "Freelance website",
+      "App or software",
+      "Team or open source",
+      "Internship or job",
+      "Other"
+    ],
+    "messageLabel": "Your message",
+    "messagePlaceholder": "What would you like to build? Any deadline or budget?",
+    "buttonLabel": "Send message",
+    "successText": "Thank you! Your message was sent. I will answer you soon.",
+    "errorText": "Sorry, the message could not be sent. Please contact me on LinkedIn or Instagram.",
+    "endpoint": ""
+  },
+  "contact": {
+    "visible": true,
+    "kicker": "Contact",
+    "title": "Let's build something lovely together.",
+    "text": "Open to freelance projects, collaborations, internships and team projects. Send me a message, I'll answer quickly.",
+    "buttons": [
+      {
+        "label": "Message me on LinkedIn ↗",
+        "url": "https://www.linkedin.com/in/belarbi-soulaf-maimouna-49a042345/",
+        "style": "cream"
+      },
+      {
+        "label": "DM on Instagram ↗",
+        "url": "https://www.instagram.com/soulaf.space/",
+        "style": "ghost"
+      }
+    ],
+    "location": "Algeria"
+  },
+  "footer": {
+    "name": "Soulef Maimouna Belarbi",
+    "tagline": "Made with love & code"
+  }
+}

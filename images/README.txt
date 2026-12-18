@@ -1,16 +1,21 @@
-Images used by the site (already added):
-  portrait.png   hero cut-out (red coat), transparent background
-  about.jpg      photo in the pink & gold frame (laptop with clean screen)
-  build.png      "What I build" cut-out, transparent background
-  work-2.jpg     Dev Games project (4:3)
+Images used by the site. The easiest way to add or change them is the admin
+panel (npm start, then http://localhost:8080/admin → Images or any image field).
 
-Still missing (striped placeholder shows until you add them):
-  work-1a.jpg    El Moyaser, desktop screen (4:3)
-  work-1b.jpg    El Moyaser, phone screen (9:16)
-  work-1c.jpg    El Moyaser, web screen (16:10)
-  work-3.jpg     StudyBud screenshot (4:3)
-  work-4.jpg     Portfolio v1 screenshot (4:3)
-  work-5.jpg     Birthday Surprise screenshot (4:3)
+  portrait.png            hero cut-out (red coat), transparent background
+  about.jpg               photo in the pink & gold frame
+  build.png               "What I build" cut-out, transparent background
+  work-2.jpg              Dev Games, real photo at the club stand
 
-To replace a photo, keep the same file name.
+Project screenshots (taken by running each project locally, with demo data only):
+  elmoyaser-desktop.jpg   El Moyaser desktop app, dashboard (made-up demo shop)
+  elmoyaser-phone.jpg     El Moyaser website at phone size
+  elmoyaser-web.jpg       El Moyaser website home page
+  allal-school.jpg        ALLAL SCHOOL, students list (fictional trainees)
+  dirassa.jpg             Dirassa home page
+  clubdz.jpg              ClubDZ home page
+  schoolos.jpg            SchoolOS sign-in page
+  idea-cafe.jpg           Idea Café home page
+  deepfake-detector.jpg   Deepfake Detector home page
+  scratch-course.jpg      Scratch course landing page
+
 Cut-outs must be PNG with a transparent background.
