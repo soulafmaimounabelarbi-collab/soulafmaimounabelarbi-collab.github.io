@@ -31,6 +31,10 @@ Project screenshots (taken by running each project locally, with demo data only)
   clubdz-*.jpg            light-theme home and sign-in
   deepfake-detector-*.jpg home page sections (team names in the footer left out)
   el-moyaser-sign*.jpg    El Moyaser website sign-in and new shop pages
+  el-moyaser-desktop-*.jpg El Moyaser desktop app screens, recorded from a
+                          separate copy of the app with a made-up demo shop
+                          (fictional customers, 0555 00 00 0x numbers); the
+                          real shop database was not used
 
 Videos are in ../videos (scrolling screen recordings of the same pages).
 

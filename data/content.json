@@ -182,6 +182,34 @@
       "note": "Desktop, mobile and web, sharing one core and one database.",
       "gallery": [
         {
+          "image": "images/el-moyaser-desktop-pos.jpg",
+          "caption": "Desktop: point of sale with barcode search and cart"
+        },
+        {
+          "image": "images/el-moyaser-desktop-inventory.jpg",
+          "caption": "Desktop: inventory with low-stock alerts"
+        },
+        {
+          "image": "images/el-moyaser-desktop-repairs.jpg",
+          "caption": "Desktop: repair tickets by status"
+        },
+        {
+          "image": "images/el-moyaser-desktop-customers.jpg",
+          "caption": "Desktop: customers and their balances"
+        },
+        {
+          "image": "images/el-moyaser-desktop-debts.jpg",
+          "caption": "Desktop: debts and payments"
+        },
+        {
+          "image": "images/el-moyaser-desktop-reports.jpg",
+          "caption": "Desktop: sales reports and profit"
+        },
+        {
+          "image": "images/el-moyaser-desktop-cash.jpg",
+          "caption": "Desktop: cash register and shifts"
+        },
+        {
           "image": "images/el-moyaser-signin.jpg",
           "caption": "Website: sign in to your shop"
         },
@@ -190,7 +218,16 @@
           "caption": "Website: create a new shop"
         }
       ],
-      "video": "videos/el-moyaser.mp4"
+      "videos": [
+        {
+          "video": "videos/el-moyaser-desktop.mp4",
+          "caption": "Desktop software (Windows)"
+        },
+        {
+          "video": "videos/el-moyaser.mp4",
+          "caption": "Website"
+        }
+      ]
     },
     "filters": [
       {
@@ -245,8 +282,13 @@
             "caption": "Membership application form"
           }
         ],
-        "video": "videos/quantum-code-club.mp4",
-        "details": ""
+        "details": "",
+        "videos": [
+          {
+            "video": "videos/quantum-code-club.mp4",
+            "caption": ""
+          }
+        ]
       },
       {
         "visible": true,
@@ -259,7 +301,8 @@
         "codeUrl": "",
         "liveUrl": "",
         "privateNote": "🔒 Private · client project",
-        "id": "57fae83e52"
+        "id": "57fae83e52",
+        "videos": []
       },
       {
         "visible": true,
@@ -295,8 +338,13 @@
             "caption": "Parent portal sign-in"
           }
         ],
-        "video": "videos/dirassa.mp4",
-        "details": ""
+        "details": "",
+        "videos": [
+          {
+            "video": "videos/dirassa.mp4",
+            "caption": ""
+          }
+        ]
       },
       {
         "visible": true,
@@ -309,7 +357,8 @@
         "codeUrl": "",
         "liveUrl": "",
         "privateNote": "🔒 Private repo",
-        "id": "5bc13682c9"
+        "id": "5bc13682c9",
+        "videos": []
       },
       {
         "visible": true,
@@ -337,8 +386,13 @@
             "caption": "Sign-in page"
           }
         ],
-        "video": "videos/ideacafe.mp4",
-        "details": ""
+        "details": "",
+        "videos": [
+          {
+            "video": "videos/ideacafe.mp4",
+            "caption": ""
+          }
+        ]
       },
       {
         "visible": true,
@@ -382,8 +436,13 @@
             "caption": "Unscramble the IT word"
           }
         ],
-        "video": "videos/dev-games.mp4",
-        "details": ""
+        "details": "",
+        "videos": [
+          {
+            "video": "videos/dev-games.mp4",
+            "caption": ""
+          }
+        ]
       },
       {
         "visible": true,
@@ -411,7 +470,8 @@
             "caption": "Browse and filter hotels"
           }
         ],
-        "details": ""
+        "details": "",
+        "videos": []
       },
       {
         "visible": true,
@@ -435,8 +495,13 @@
             "caption": "What a deepfake is, and the contact form"
           }
         ],
-        "video": "videos/deepfake-detector.mp4",
-        "details": ""
+        "details": "",
+        "videos": [
+          {
+            "video": "videos/deepfake-detector.mp4",
+            "caption": ""
+          }
+        ]
       },
       {
         "visible": true,
@@ -468,8 +533,13 @@
             "caption": "Parents' questions"
           }
         ],
-        "video": "videos/scratch-course.mp4",
-        "details": ""
+        "details": "",
+        "videos": [
+          {
+            "video": "videos/scratch-course.mp4",
+            "caption": ""
+          }
+        ]
       }
     ],
     "moreLabel": "See all my repositories on GitHub ↗",
