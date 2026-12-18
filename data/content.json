@@ -300,31 +300,6 @@
       },
       {
         "visible": true,
-        "title": "ClubDZ",
-        "description": "A platform where university students discover scientific clubs, join them, register for events and chat in real time.",
-        "tags": "Next.js · TypeScript · Supabase",
-        "categories": "web",
-        "initials": "CD",
-        "image": "images/clubdz.jpg",
-        "codeUrl": "",
-        "liveUrl": "",
-        "privateNote": "🔒 Private repo",
-        "id": "d0821baa20",
-        "gallery": [
-          {
-            "image": "images/clubdz-1.jpg",
-            "caption": "Home page, light theme"
-          },
-          {
-            "image": "images/clubdz-login.jpg",
-            "caption": "Sign-in with email or Google"
-          }
-        ],
-        "video": "videos/clubdz.mp4",
-        "details": ""
-      },
-      {
-        "visible": true,
         "title": "SmartBuild AI",
         "description": "SaaS for construction companies: workers' GPS tracking, payroll automation and inventory, with an admin dashboard and a mobile app.",
         "tags": "NestJS · Prisma · PostgreSQL · Next.js · Flutter",
