@@ -197,10 +197,6 @@
       {
         "label": "Back-end & APIs",
         "categories": "backend"
-      },
-      {
-        "label": "Python",
-        "categories": "python"
       }
     ],
     "items": [
@@ -214,7 +210,8 @@
         "image": "images/allal-school.jpg",
         "codeUrl": "",
         "liveUrl": "",
-        "privateNote": "🔒 Private · client project"
+        "privateNote": "🔒 Private · client project",
+        "id": "57fae83e52"
       },
       {
         "visible": true,
@@ -226,7 +223,8 @@
         "image": "images/dirassa.jpg",
         "codeUrl": "",
         "liveUrl": "",
-        "privateNote": "🔒 Private repo"
+        "privateNote": "🔒 Private repo",
+        "id": "56489716fa"
       },
       {
         "visible": true,
@@ -238,7 +236,8 @@
         "image": "images/clubdz.jpg",
         "codeUrl": "https://github.com/soulafmaimounabelarbi-collab/clubdz",
         "liveUrl": "",
-        "privateNote": ""
+        "privateNote": "",
+        "id": "d0821baa20"
       },
       {
         "visible": true,
@@ -250,19 +249,8 @@
         "image": "",
         "codeUrl": "https://github.com/soulafmaimounabelarbi-collab/smartbuild-ai",
         "liveUrl": "",
-        "privateNote": ""
-      },
-      {
-        "visible": true,
-        "title": "SchoolOS",
-        "description": "Role-aware school management platform with separate spaces for admins, teachers, students and parents.",
-        "tags": "React · Tailwind · Supabase",
-        "categories": "web",
-        "initials": "SO",
-        "image": "images/schoolos.jpg",
-        "codeUrl": "https://github.com/soulafmaimounabelarbi-collab/schoolos",
-        "liveUrl": "",
-        "privateNote": ""
+        "privateNote": "",
+        "id": "5bc13682c9"
       },
       {
         "visible": true,
@@ -274,7 +262,8 @@
         "image": "images/idea-cafe.jpg",
         "codeUrl": "https://github.com/soulafmaimounabelarbi-collab/idea-cafe",
         "liveUrl": "",
-        "privateNote": ""
+        "privateNote": "",
+        "id": "ad4fb1ce13"
       },
       {
         "visible": true,
@@ -286,7 +275,8 @@
         "image": "images/work-2.jpg",
         "codeUrl": "https://github.com/soulafmaimounabelarbi-collab/games",
         "liveUrl": "",
-        "privateNote": ""
+        "privateNote": "",
+        "id": "f1fe9b8062"
       },
       {
         "visible": true,
@@ -298,7 +288,8 @@
         "image": "",
         "codeUrl": "https://github.com/soulafmaimounabelarbi-collab/hotel-booking-api",
         "liveUrl": "",
-        "privateNote": ""
+        "privateNote": "",
+        "id": "ee8f87ac70"
       },
       {
         "visible": true,
@@ -310,7 +301,8 @@
         "image": "images/deepfake-detector.jpg",
         "codeUrl": "https://github.com/soulafmaimounabelarbi-collab/deepfake-detector",
         "liveUrl": "",
-        "privateNote": ""
+        "privateNote": "",
+        "id": "f9633c2004"
       },
       {
         "visible": true,
@@ -322,31 +314,8 @@
         "image": "images/scratch-course.jpg",
         "codeUrl": "https://github.com/soulafmaimounabelarbi-collab/scratch-course-landing",
         "liveUrl": "",
-        "privateNote": ""
-      },
-      {
-        "visible": true,
-        "title": "StudyBud",
-        "description": "A web app where students create study rooms and talk about topics together.",
-        "tags": "Python · Django",
-        "categories": "python web",
-        "initials": "St",
-        "image": "",
-        "codeUrl": "https://github.com/soulafmaimounabelarbi-collab/studybud",
-        "liveUrl": "",
-        "privateNote": ""
-      },
-      {
-        "visible": true,
-        "title": "Birthday Surprise",
-        "description": "An interactive, animated birthday web experience.",
-        "tags": "React · TypeScript · Vite",
-        "categories": "web",
-        "initials": "BS",
-        "image": "",
-        "codeUrl": "https://github.com/soulafmaimounabelarbi-collab/birthday",
-        "liveUrl": "https://birthday-chi-lilac.vercel.app",
-        "privateNote": ""
+        "privateNote": "",
+        "id": "1e89c259e8"
       }
     ],
     "moreLabel": "See all my repositories on GitHub ↗",
