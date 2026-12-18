@@ -179,7 +179,18 @@
       "image2Alt": "El Moyaser on a phone",
       "image3": "images/elmoyaser-web.jpg",
       "image3Alt": "El Moyaser website home page",
-      "note": "Desktop, mobile and web, sharing one core and one database."
+      "note": "Desktop, mobile and web, sharing one core and one database.",
+      "gallery": [
+        {
+          "image": "images/el-moyaser-signin.jpg",
+          "caption": "Website: sign in to your shop"
+        },
+        {
+          "image": "images/el-moyaser-signup.jpg",
+          "caption": "Website: create a new shop"
+        }
+      ],
+      "video": "videos/el-moyaser.mp4"
     },
     "filters": [
       {
@@ -211,7 +222,31 @@
         "image": "images/quantum-club.jpg",
         "codeUrl": "",
         "liveUrl": "",
-        "privateNote": "🔒 Private · club project"
+        "privateNote": "🔒 Private · club project",
+        "gallery": [
+          {
+            "image": "images/quantum-club-inside.jpg",
+            "caption": "Look inside the club: a 3D chip that comes apart as you scroll"
+          },
+          {
+            "image": "images/quantum-club-events.jpg",
+            "caption": "Activities & events, filtered by type"
+          },
+          {
+            "image": "images/quantum-club-learn.jpg",
+            "caption": "Learn with QC: short video lessons"
+          },
+          {
+            "image": "images/quantum-club-wins.jpg",
+            "caption": "Achievements & milestones"
+          },
+          {
+            "image": "images/quantum-club-join.jpg",
+            "caption": "Membership application form"
+          }
+        ],
+        "video": "videos/quantum-code-club.mp4",
+        "details": ""
       },
       {
         "visible": true,
@@ -237,7 +272,31 @@
         "codeUrl": "",
         "liveUrl": "",
         "privateNote": "🔒 Private repo",
-        "id": "56489716fa"
+        "id": "56489716fa",
+        "gallery": [
+          {
+            "image": "images/dirassa-2.jpg",
+            "caption": "Key figures and the learning ecosystem"
+          },
+          {
+            "image": "images/dirassa-4.jpg",
+            "caption": "Enrollment application form"
+          },
+          {
+            "image": "images/dirassa-login.jpg",
+            "caption": "One portal for students, parents, professors and admins"
+          },
+          {
+            "image": "images/dirassa-student-login.jpg",
+            "caption": "Student sign-in"
+          },
+          {
+            "image": "images/dirassa-parent-login.jpg",
+            "caption": "Parent portal sign-in"
+          }
+        ],
+        "video": "videos/dirassa.mp4",
+        "details": ""
       },
       {
         "visible": true,
@@ -250,7 +309,19 @@
         "codeUrl": "",
         "liveUrl": "",
         "privateNote": "🔒 Private repo",
-        "id": "d0821baa20"
+        "id": "d0821baa20",
+        "gallery": [
+          {
+            "image": "images/clubdz-1.jpg",
+            "caption": "Home page, light theme"
+          },
+          {
+            "image": "images/clubdz-login.jpg",
+            "caption": "Sign-in with email or Google"
+          }
+        ],
+        "video": "videos/clubdz.mp4",
+        "details": ""
       },
       {
         "visible": true,
@@ -276,7 +347,23 @@
         "codeUrl": "",
         "liveUrl": "",
         "privateNote": "🔒 Private repo",
-        "id": "ad4fb1ce13"
+        "id": "ad4fb1ce13",
+        "gallery": [
+          {
+            "image": "images/idea-cafe-2.jpg",
+            "caption": "Features: discussion rooms, quizzes, badges"
+          },
+          {
+            "image": "images/idea-cafe-4.jpg",
+            "caption": "Request to join the community"
+          },
+          {
+            "image": "images/idea-cafe-auth.jpg",
+            "caption": "Sign-in page"
+          }
+        ],
+        "video": "videos/ideacafe.mp4",
+        "details": ""
       },
       {
         "visible": true,
@@ -289,7 +376,39 @@
         "codeUrl": "",
         "liveUrl": "",
         "privateNote": "🔒 Private repo",
-        "id": "f1fe9b8062"
+        "id": "f1fe9b8062",
+        "gallery": [
+          {
+            "image": "images/dev-games-hub.jpg",
+            "caption": "Game hub with a random game picker"
+          },
+          {
+            "image": "images/dev-games-hub-list.jpg",
+            "caption": "Five games, solo or in teams"
+          },
+          {
+            "image": "images/dev-games-fast-writing.jpg",
+            "caption": "Fast Writing: typing speed race"
+          },
+          {
+            "image": "images/dev-games-find-the-bug.jpg",
+            "caption": "Find the Bug: debugging challenge"
+          },
+          {
+            "image": "images/dev-games-guess-the-language.jpg",
+            "caption": "Guess the programming language"
+          },
+          {
+            "image": "images/dev-games-programming-quiz.jpg",
+            "caption": "Programming quiz (multiple choice)"
+          },
+          {
+            "image": "images/dev-games-unscramble.jpg",
+            "caption": "Unscramble the IT word"
+          }
+        ],
+        "video": "videos/dev-games.mp4",
+        "details": ""
       },
       {
         "visible": true,
@@ -302,7 +421,22 @@
         "codeUrl": "",
         "liveUrl": "",
         "privateNote": "🔒 Private repo",
-        "id": "ee8f87ac70"
+        "id": "ee8f87ac70",
+        "gallery": [
+          {
+            "image": "images/hotel-booking-home.jpg",
+            "caption": "Home page with hotel search"
+          },
+          {
+            "image": "images/hotel-booking-home-3.jpg",
+            "caption": "Why choose LuxStay"
+          },
+          {
+            "image": "images/hotel-booking-browse.jpg",
+            "caption": "Browse and filter hotels"
+          }
+        ],
+        "details": ""
       },
       {
         "visible": true,
@@ -315,7 +449,19 @@
         "codeUrl": "",
         "liveUrl": "",
         "privateNote": "🔒 Private repo",
-        "id": "f9633c2004"
+        "id": "f9633c2004",
+        "gallery": [
+          {
+            "image": "images/deepfake-detector-2.jpg",
+            "caption": "Fake or real: the two possible results"
+          },
+          {
+            "image": "images/deepfake-detector-3.jpg",
+            "caption": "What a deepfake is, and the contact form"
+          }
+        ],
+        "video": "videos/deepfake-detector.mp4",
+        "details": ""
       },
       {
         "visible": true,
@@ -328,7 +474,27 @@
         "codeUrl": "",
         "liveUrl": "",
         "privateNote": "🔒 Private repo",
-        "id": "1e89c259e8"
+        "id": "1e89c259e8",
+        "gallery": [
+          {
+            "image": "images/scratch-course-features.jpg",
+            "caption": "Why the course: logic, debugging, creativity"
+          },
+          {
+            "image": "images/scratch-course-playground.jpg",
+            "caption": "Interactive Scratch playground"
+          },
+          {
+            "image": "images/scratch-course-curriculum.jpg",
+            "caption": "What your child learns, by age"
+          },
+          {
+            "image": "images/scratch-course-faq.jpg",
+            "caption": "Parents' questions"
+          }
+        ],
+        "video": "videos/scratch-course.mp4",
+        "details": ""
       }
     ],
     "moreLabel": "See all my repositories on GitHub ↗",
