@@ -201,6 +201,19 @@
     ],
     "items": [
       {
+        "id": "7281ac14ea",
+        "visible": true,
+        "title": "Quantum Code Club",
+        "description": "Website for the computer science club of University Center Nour Bachir, El Bayadh: events, team, learning videos and a join form, with a 3D quantum chip and its own admin dashboard.",
+        "tags": "React · TypeScript · Three.js · Tailwind",
+        "categories": "web",
+        "initials": "QC",
+        "image": "images/quantum-club.jpg",
+        "codeUrl": "",
+        "liveUrl": "",
+        "privateNote": "🔒 Private · club project"
+      },
+      {
         "visible": true,
         "title": "ALLAL SCHOOL",
         "description": "Offline desktop app for a vocational training institute: trainee registration, payments, and A4 forms and receipts printed in one click. Passwords hashed with scrypt.",
