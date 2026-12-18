@@ -110,6 +110,11 @@ code { font: 13px/1.4 ui-monospace, "Cascadia Code", Consolas, monospace; backgr
 .status { font-size: 13px; color: var(--ok); display: inline-flex; align-items: center; gap: 6px; }
 .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .status.is-dirty { color: #a3611a; }
+.sync.is-busy, .sync.is-behind { color: #a3611a; }
+.sync.is-busy::before { animation: pulse 1s ease-in-out infinite alternate; }
+.sync.is-err { color: var(--danger); }
+.sync__btn { border: 0; background: none; padding: 0; font: inherit; font-weight: 600; color: inherit; text-decoration: underline; cursor: pointer; }
+@keyframes pulse { to { opacity: .25; } }
 .bar__actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 
 .work { flex: 1; display: grid; grid-template-columns: 1fr; min-height: 0; }

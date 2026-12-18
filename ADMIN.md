@@ -26,11 +26,13 @@ The first time you open `/admin` it asks you to create a password. The password 
 | Messages | Inbox of collaboration requests: read, star, archive, delete, reply by email. The sidebar shows how many are unread |
 | Images | Upload (drag & drop), browse, copy path and delete pictures in `/images` |
 | Backups | Every save keeps a copy (last 30). Restore any of them in one click |
-| Publish | Commit the site files and push them to GitHub |
+| Publish | See what is not on the live site yet and publish by hand (saves are published automatically) |
 | Account | Change password, log out |
 
 **Live preview** shows your changes next to the form before you save.
 **Save** (or Ctrl + S) writes `data/content.json` and rebuilds `index.html`.
+
+**The live site follows by itself.** After every save (and every project, image or backup action) the admin commits the site files and pushes them to GitHub. Changes made within 3 seconds go into one commit. GitHub Pages then shows them about a minute later. The top bar tells you where it stands: *Publishing to the live site…*, *Live site up to date*, or *Live site not updated · Retry* if the push failed (no internet, for example). Start the server with `AUTO_PUBLISH=0` to turn this off and publish only from the **Publish** page.
 
 In text fields marked as rich, `**word**` makes a word bold and Enter makes a new line.
 
@@ -44,7 +46,7 @@ admin/              the admin server (Express) and panel (admin/ui)
 css/, js/, images/  the site's design and pictures (unchanged)
 ```
 
-The public site stays a plain static page, so it can be hosted for free on GitHub Pages, Netlify or Vercel. Only you run the admin on your computer, then press **Publish**.
+The public site stays a plain static page, so it can be hosted for free on GitHub Pages, Netlify or Vercel. Only you run the admin on your computer, and every save is pushed to GitHub automatically.
 
 ### Projects API (used by the admin, login required)
 
@@ -64,16 +66,16 @@ The server validates everything: a title is required and must be unique, links m
 
 Visitors fill in the form on the site and the message is saved by the admin server in `.admin/messages.json`. That file is private: git-ignored and never published. Spam protection: a hidden bot trap, at most 5 messages per visitor every 15 minutes, and only your own site may post to the form.
 
-**Important:** a message can only arrive if visitors can reach the admin server.
-- While you test on your computer, it works at http://localhost:8080.
-- If the site is on GitHub Pages and the admin only runs on your computer, the form can't deliver. It then shows the error text, which asks people to use LinkedIn or Instagram. To receive messages online, run the admin on a server (see below). Then put `https://your-server.com/api/public/messages` in **Message form → Server address**.
+**Important:** a message can only reach this inbox if visitors can reach the admin server. GitHub Pages can't run it, so the live site sends the form to **FormSubmit** instead, which emails each message to you. That address is in **Message form → Server address** (`https://formsubmit.co/ajax/…`). Leave that field empty only if the admin runs on a public server (see below) and serves the site itself.
 
 ## Going live with GitHub Pages
 
 1. Create a GitHub repository (e.g. `soulafmaimounabelarbi-collab.github.io`).
 2. `git remote add origin https://github.com/USER/REPO.git`
 3. On GitHub: Settings → Pages → deploy from the `main` branch.
-4. In the admin, open **Publish** and press **Publish now**.
+4. In the admin, open **Publish** and press **Publish now** once. After that, every save goes live by itself.
+
+This site is live at https://soulafmaimounabelarbi-collab.github.io/ (repository `soulafmaimounabelarbi-collab/soulafmaimounabelarbi-collab.github.io`).
 
 ## Running the admin on a server (optional)
 

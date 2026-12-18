@@ -2,6 +2,9 @@
 /*
  * "Publish" = commit the site files and push them to GitHub, so GitHub Pages
  * (or any host that deploys from the repo) shows the new version.
+ *
+ * Auto publish: every change saved in the admin calls schedule(). Changes made
+ * within a few seconds become one commit, and publishes run one at a time.
  */
 const { execFile } = require('child_process');
 
@@ -60,7 +63,52 @@ function create(root) {
     return { pushed: true, log };
   }
 
-  return { status, publish };
+  /* ---------- one publish at a time + auto publish after saves ---------- */
+
+  const AUTO_DELAY = 3000; // wait this long after the last change, so quick edits make one commit
+  const sync = { auto: process.env.AUTO_PUBLISH !== '0', state: 'idle', at: null, error: '', log: [] };
+  const reasons = new Set();
+  let chain = Promise.resolve();
+  let timer = null;
+  let running = 0;
+
+  function finish(err, r) {
+    running--;
+    if (running || timer) return; // more work is waiting: keep showing it
+    Object.assign(sync, err
+      ? { state: 'error', at: new Date().toISOString(), error: err.message || String(err), log: [] }
+      : { state: r.pushed ? 'live' : 'local', at: new Date().toISOString(), error: '', log: r.log });
+  }
+
+  /** Publish now, after any publish already running. Used by the Publish button and auto publish. */
+  function publishQueued(message) {
+    running++;
+    const job = chain.then(() => { sync.state = 'publishing'; return publish(message); });
+    chain = job.catch(() => {});
+    job.then(r => finish(null, r), e => finish(e));
+    return job;
+  }
+
+  /** A change was saved: publish it a few seconds after the last one. */
+  function schedule(reason) {
+    if (!sync.auto) return;
+    if (reason) reasons.add(reason);
+    clearTimeout(timer);
+    sync.state = 'pending';
+    timer = setTimeout(() => {
+      timer = null;
+      const what = [...reasons].join(', ');
+      reasons.clear();
+      publishQueued(`Update portfolio from admin${what ? `: ${what}` : ''}`).catch(() => { /* shown in syncStatus */ });
+    }, AUTO_DELAY);
+  }
+
+  async function syncStatus() {
+    const st = await status();
+    return { ...sync, remote: st.remote || null, changes: st.repo ? st.changes.length : 0, unpushed: st.unpushed || 0 };
+  }
+
+  return { status, publish: publishQueued, schedule, syncStatus };
 }
 
 module.exports = { create };

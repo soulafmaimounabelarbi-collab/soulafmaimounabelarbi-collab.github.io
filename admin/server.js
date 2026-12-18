@@ -12,6 +12,7 @@
  *   TRUST_PROXY=1         set when running behind nginx / a host with HTTPS
  *   MESSAGES_ORIGINS=...  extra sites allowed to send the message form, comma separated
  *                         (the "Website address" from Site & SEO is always allowed)
+ *   AUTO_PUBLISH=0        don't push every saved change to GitHub (then use the Publish page)
  */
 const path = require('path');
 const express = require('express');
@@ -131,6 +132,14 @@ api.post('/logout', (req, res) => { auth.clear(res); res.json({ ok: true }); });
 // everything below needs a login
 api.use((req, res, next) => (auth.isLoggedIn(req) ? next() : res.status(401).json({ error: 'Please log in.' })));
 
+// every successful change to the site is published to GitHub by itself, so the live site stays in sync
+const SITE_CHANGES = new Map([['content', 'content'], ['images', 'images'], ['projects', 'projects'], ['backups', 'restored backup'], ['rebuild', 'rebuild']]);
+api.use((req, res, next) => {
+  const reason = req.method !== 'GET' && SITE_CHANGES.get(req.path.split('/')[1]);
+  if (reason) res.on('finish', () => { if (res.statusCode < 400) git.schedule(reason); });
+  next();
+});
+
 api.post('/password', wrap((req, res) => {
   const { current, next: pw } = req.body || {};
   if (!auth.checkPassword(current)) throw new Error('Current password is wrong.');
@@ -172,6 +181,7 @@ api.get('/backups', wrap((req, res) => res.json(store.listBackups())));
 api.post('/backups/:id/restore', wrap((req, res) => { store.restoreBackup(req.params.id); res.json({ ok: true }); }));
 
 api.get('/publish', wrap(async (req, res) => res.json(await git.status())));
+api.get('/sync', wrap(async (req, res) => res.json(await git.syncStatus())));
 api.post('/publish', wrap(async (req, res) => res.json(await git.publish((req.body || {}).message))));
 
 api.use((req, res) => res.status(404).json({ error: 'Not found' }));

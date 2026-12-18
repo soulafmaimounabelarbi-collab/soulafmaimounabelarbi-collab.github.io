@@ -51,6 +51,8 @@
     const data = isJson ? await res.json() : await res.text();
     if (res.status === 401 && !['/login', '/setup'].includes(url)) { showGate('login'); }
     if (!res.ok) throw new Error((data && data.error) || res.statusText);
+    // the server publishes every saved change to the live site: show it
+    if (method !== 'GET' && /^\/(content|images|projects|backups|rebuild)\b/.test(url)) kickSync();
     return data;
   }
 
@@ -170,6 +172,56 @@
     refreshUnread();
     clearInterval(unreadTimer);
     unreadTimer = setInterval(refreshUnread, 60e3);
+    refreshSync();
+  }
+
+  /* live site status in the top bar: every save is published to GitHub by the server */
+  let syncInfo = { auto: true, state: 'idle' };
+  let syncTimer = 0;
+  const syncBusy = s => s.state === 'pending' || s.state === 'publishing';
+
+  function kickSync() {
+    syncInfo = { ...syncInfo, state: syncInfo.auto ? 'pending' : syncInfo.state };
+    drawSync();
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(refreshSync, 1500);
+  }
+
+  async function refreshSync() {
+    clearTimeout(syncTimer);
+    if (!content) return;
+    try { syncInfo = await api('GET', '/sync'); } catch { /* offline or logged out */ }
+    drawSync();
+    syncTimer = setTimeout(refreshSync, syncBusy(syncInfo) ? 2500 : 30e3);
+  }
+
+  async function publishNow() {
+    syncInfo = { ...syncInfo, state: 'publishing' };
+    drawSync();
+    try {
+      const r = await api('POST', '/publish', { message: 'Update portfolio content' });
+      toast(r.pushed ? 'Published. The live site updates in about a minute.' : 'Saved in git (no GitHub remote, not pushed)');
+    } catch (err) { toast(`Publish failed: ${err.message}`, 'err'); }
+    refreshSync();
+  }
+
+  function drawSync() {
+    const el = $('#sync');
+    const s = syncInfo;
+    const behind = (s.changes || 0) + (s.unpushed || 0) > 0;
+    const recent = s.at && Date.now() - new Date(s.at).getTime() < 90e3;
+    const btn = label => h('button.sync__btn', { type: 'button', on: { click: publishNow } }, label);
+    let kind = '', parts;
+    if (syncBusy(s)) { kind = 'is-busy'; parts = ['Publishing to the live site…']; }
+    else if (s.state === 'error') { kind = 'is-err'; parts = ['Live site not updated · ', btn('Retry')]; }
+    else if (!s.remote) { kind = 'is-behind'; parts = ['Not connected to GitHub']; }
+    else if (behind) { kind = 'is-behind'; parts = [s.auto ? 'Live site is behind · ' : 'Not on the live site yet · ', btn('Publish now')]; }
+    else if (s.state === 'live' && recent) { parts = ['Published · live in about 1 min']; }
+    else { parts = ['Live site up to date']; }
+    el.className = `status sync ${kind}`.trim();
+    el.title = s.state === 'error' ? s.error : '';
+    el.replaceChildren(...parts);
+    el.hidden = false;
   }
 
   /* unread messages badge in the sidebar */
@@ -835,12 +887,15 @@
               toast(r.pushed ? 'Published to GitHub' : 'Saved in git (not pushed)');
             } catch (err) { log.hidden = false; log.textContent = err.message; toast('Publish failed', 'err'); }
             btn.disabled = false; btn.textContent = st.remote ? 'Publish now' : 'Commit';
+            refreshSync();
           },
         },
       }, st.remote ? 'Publish now' : 'Commit');
 
       fill(page, 
-        h('div.page__intro', {}, h('p', {}, 'Saving updates the site on this computer. Publishing sends it to GitHub so the live site changes too.')),
+        h('div.page__intro', {}, h('p', {}, syncInfo.auto
+          ? 'Every change you save is published to GitHub by itself, and the live site updates about a minute later. Use this page to check it or publish by hand.'
+          : 'Saving updates the site on this computer. Publishing sends it to GitHub so the live site changes too.')),
         isDirty() ? h('div.card.note.note--warn', {}, h('p', {}, 'You have unsaved changes. '), h('button.btn.btn--primary.btn--sm', { type: 'button', on: { click: async () => { await save(); TOOLS.publish(); } } }, 'Save first')) : null,
         h('div.card', {},
           h('dl.facts', {},
@@ -905,7 +960,7 @@
     try {
       await api('PUT', '/content', content);
       savedJSON = JSON.stringify(content);
-      toast('Saved. Your site is updated.');
+      toast(syncInfo.auto && syncInfo.remote ? 'Saved. Publishing it to your live site…' : 'Saved. Use Publish to update the live site.');
     } catch (err) {
       toast(`Not saved: ${err.message}`, 'err');
     }
