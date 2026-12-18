@@ -21,7 +21,7 @@ The first time you open `/admin` it asks you to create a password. The password 
 | Site & SEO | Tab title, Google description, share image, logo, header button, menu links |
 | Social links | GitHub / Instagram / LinkedIn… and where each one appears |
 | Hero, About me, What I build, Projects, GitHub highlights, Collaborate, Contact, Footer | Every text, image, list and button of that section, plus a switch to hide the section |
-| Projects (cards) | **Add project** form, Edit, Hide/Show, move up/down, Delete with Undo. Each action is saved on the site immediately (with a backup), so there's no Save button to press |
+| Projects (cards) | **Add project** form, Edit, Hide/Show, move up/down, Delete with Undo. Each action is saved on the site immediately (with a backup), so there's no Save button to press. Each project also has a **"See details" window**: gallery, video and a longer text (see below) |
 | Message form | Texts, field labels and collaboration types of the request form on the site |
 | Messages | Inbox of collaboration requests: read, star, archive, delete, reply by email. The sidebar shows how many are unread |
 | Images | Upload (drag & drop), browse, copy path and delete pictures in `/images` |
@@ -36,6 +36,24 @@ The first time you open `/admin` it asks you to create a password. The password 
 
 In text fields marked as rich, `**word**` makes a word bold and Enter makes a new line.
 
+### "See details": gallery, video and lightbox
+
+Every project card (and the featured project) has a **See details** button. Clicking it, or the card's picture, opens a window with:
+
+- a **carousel**: the card's screenshot first, then the gallery, with arrows, thumbnails, swipe and the ← → keys;
+- a **lightbox**: click any image to see it full screen (← → to move, Esc or a click outside to close);
+- the **video**, if the project has one, and the description plus the optional longer text.
+
+Edit them in **Projects → Edit** under *"See details" window* (or, for El Moyaser, at the bottom of the *Featured project* fields):
+
+| Field | What to put |
+| --- | --- |
+| More about the project | Longer text. Leave an empty line between paragraphs |
+| Gallery | Images with a caption, in order. Upload or pick them like any image |
+| Video | A YouTube or Vimeo link, or **Upload video** (MP4/WebM up to 40 MB, saved in `videos/`) |
+
+Keep uploaded videos short (under a minute, a few MB): they are stored in the GitHub repository. For longer videos, upload to YouTube and paste the link.
+
 ## How it works
 
 ```
@@ -44,6 +62,7 @@ admin/lib/render.js turns content.json into index.html
 index.html          generated: don't edit it by hand, your changes would be overwritten
 admin/              the admin server (Express) and panel (admin/ui)
 css/, js/, images/  the site's design and pictures (unchanged)
+videos/             project videos shown in the "See details" window
 ```
 
 The public site stays a plain static page, so it can be hosted for free on GitHub Pages, Netlify or Vercel. Only you run the admin on your computer, and every save is pushed to GitHub automatically.

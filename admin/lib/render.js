@@ -61,6 +61,110 @@ function initials(title) {
   return (words[0][0] + words[1][0]).toUpperCase();
 }
 
+/** Raw (not HTML-escaped) safe URL, for the JSON data the page script reads. */
+function safeUrl(v) {
+  const u = str(v).trim().replace(/[\u0000-\u001f\u007f]/g, '');
+  if (!u || /^(javascript|data|vbscript|file):/i.test(u.replace(/\s+/g, ''))) return '';
+  return u;
+}
+
+/** YouTube / Vimeo links become embeds, .mp4/.webm files play in a <video>, other links open in a new tab. */
+function videoInfo(v) {
+  const u = safeUrl(v);
+  if (!u) return null;
+  let m = u.match(/^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{6,20})/i);
+  if (m) return { kind: 'embed', src: `https://www.youtube-nocookie.com/embed/${m[1]}?rel=0` };
+  m = u.match(/^https?:\/\/(?:www\.|player\.)?vimeo\.com\/(?:video\/)?(\d{5,12})/i);
+  if (m) return { kind: 'embed', src: `https://player.vimeo.com/video/${m[1]}` };
+  if (/\.(mp4|webm)(\?.*)?$/i.test(u)) return { kind: 'file', src: u };
+  if (/^https?:\/\//i.test(u)) return { kind: 'link', src: u };
+  return null;
+}
+
+/** Blank lines split the "details" text into paragraphs. */
+const paras = v => str(v).split(/\n\s*\n/).map(s => s.trim()).filter(Boolean).map(s => `<p>${rich(s)}</p>`).join('');
+
+/** Main image first, then the gallery (without repeating the main image). */
+function slides(main, mainCaption, gallery) {
+  const out = [];
+  const seen = new Set();
+  const add = (src, caption) => { const s = safeUrl(src); if (s && !seen.has(s)) { seen.add(s); out.push({ src: s, caption: str(caption) }); } };
+  add(main, mainCaption);
+  list(gallery).forEach(g => g && add(g.image, g.caption));
+  return out;
+}
+
+/** The project data the "See details" window is built from (embedded as JSON in the page). */
+function projectDetails(p, num) {
+  const out = [];
+  const f = p.featured || {};
+  if (shown(f)) {
+    const imgs = slides(f.image1, f.image1Alt, [{ image: f.image2, caption: f.image2Alt }, { image: f.image3, caption: f.image3Alt }, ...list(f.gallery)]);
+    out.push({
+      id: 'featured', num: '01', title: str(f.name), sub: str(f.nameAr), tags: str(f.tags),
+      html: `<p>${rich(f.description)}</p>${paras(f.details)}`,
+      bullets: list(f.bullets).map(rich),
+      images: imgs, video: videoInfo(f.video),
+      links: str(f.linkUrl).trim() ? [{ href: safeUrl(f.linkUrl), label: str(f.linkLabel || 'View project ↗'), live: true }] : [],
+      note: '',
+    });
+  }
+  list(p.items).filter(shown).forEach((it, i) => {
+    const links = [];
+    if (str(it.liveUrl).trim()) links.push({ href: safeUrl(it.liveUrl), label: 'Live demo ↗', live: true });
+    if (str(it.codeUrl).trim()) links.push({ href: safeUrl(it.codeUrl), label: 'Code ↗' });
+    out.push({
+      id: str(it.id) || `p${i}`, num: String(num + i).padStart(2, '0'), title: str(it.title), sub: '', tags: str(it.tags),
+      html: `<p>${rich(it.description)}</p>${paras(it.details)}`,
+      bullets: [],
+      images: slides(it.image, '', it.gallery), video: videoInfo(it.video),
+      links, note: links.length ? '' : str(it.privateNote),
+    });
+  });
+  return out;
+}
+
+/** The "See details" window (carousel + video) and the full-screen image viewer. Filled by js/main.js. */
+function detailsDialogs(p) {
+  if (!shown(p)) return '';
+  const data = projectDetails(p, shown(p.featured || {}) ? 2 : 1);
+  if (!data.length) return '';
+  const json = JSON.stringify(data).replace(/</g, String.fromCharCode(92) + 'u003c'); // so no '</script>' inside the data can end the block early
+  return `
+<dialog class="pd" id="projectDialog" aria-labelledby="pdTitle">
+  <article class="pd__box">
+    <button class="pd__close" type="button" aria-label="Close" data-close>×</button>
+    <header class="pd__head">
+      <span class="pd__num"></span>
+      <h2 class="pd__title" id="pdTitle"></h2>
+      <p class="pd__tags"></p>
+    </header>
+    <section class="carousel" aria-roledescription="carousel" aria-label="Screenshots">
+      <div class="carousel__track" tabindex="0"></div>
+      <button class="carousel__btn carousel__btn--prev" type="button" aria-label="Previous image">‹</button>
+      <button class="carousel__btn carousel__btn--next" type="button" aria-label="Next image">›</button>
+      <p class="carousel__count" aria-live="polite"></p>
+    </section>
+    <div class="carousel__thumbs" role="group" aria-label="Choose an image"></div>
+    <div class="pd__grid">
+      <div class="pd__text"></div>
+      <div class="pd__video"></div>
+    </div>
+    <div class="pd__links"></div>
+  </article>
+</dialog>
+
+<dialog class="lb" id="lightbox" aria-label="Image viewer">
+  <figure class="lb__fig"><img alt=""><figcaption></figcaption></figure>
+  <button class="lb__close" type="button" aria-label="Close" data-close>×</button>
+  <button class="lb__btn lb__btn--prev" type="button" aria-label="Previous image">‹</button>
+  <button class="lb__btn lb__btn--next" type="button" aria-label="Next image">›</button>
+  <p class="lb__count"></p>
+</dialog>
+
+<script type="application/json" id="projectData">${json}</script>`;
+}
+
 /** A figure that shows a striped placeholder until the image exists. */
 function photo(cls, src, alt, phLabel) {
   const s = str(src).trim();
@@ -262,8 +366,11 @@ function projects(c) {
         <p>${rich(f.description)}</p>${bullets ? `
         <ul class="bullets">
 ${bullets}
-        </ul>` : ''}${str(f.linkUrl).trim() ? `
-        <a href="${url(f.linkUrl)}"${ext(f.linkUrl)} class="btn btn--maroon btn--square">${text(f.linkLabel || 'View project ↗')}</a>` : ''}
+        </ul>` : ''}
+        <div class="feature__btns">${str(f.linkUrl).trim() ? `
+          <a href="${url(f.linkUrl)}"${ext(f.linkUrl)} class="btn btn--maroon btn--square">${text(f.linkLabel || 'View project ↗')}</a>` : ''}
+          <button type="button" class="btn ${str(f.linkUrl).trim() ? 'btn--outline' : 'btn--maroon'} btn--square" data-details="featured">${text(p.detailsLabel || 'See details')}</button>
+        </div>
       </div>
       <div class="collage">
 ${imgs}${str(f.note).trim() ? `\n        <p class="collage__note">${text(f.note)}</p>` : ''}
@@ -281,13 +388,17 @@ ${filters.map((x, i) => `      <button type="button" class="filter${i ? '' : ' i
 
   const items = list(p.items).filter(shown).map((it, i) => {
     const n = String(num + i).padStart(2, '0');
+    const id = attr(str(it.id) || `p${i}`);
+    const nImages = slides(it.image, '', it.gallery).length;
+    const what = [nImages > 1 ? `${nImages} images` : '', videoInfo(it.video) ? '▶ video' : ''].filter(Boolean);
+    const badge = what.length ? `<span class="project__count">${what.join(' · ')}</span>` : '';
     const img = str(it.image).trim()
-      ? `<div class="project__img ph"><img src="${url(it.image)}" alt="${attr(it.title)}" onerror="this.remove()"></div>`
-      : `<div class="project__img cover" aria-hidden="true"><span>${text(str(it.initials).trim() || initials(it.title))}</span></div>`;
-    const links = [];
+      ? `<button type="button" class="project__img ph" data-details="${id}" aria-label="See details: ${attr(it.title)}"><img src="${url(it.image)}" alt="${attr(it.title)}" onerror="this.remove()">${badge}</button>`
+      : `<button type="button" class="project__img cover" data-details="${id}" aria-label="See details: ${attr(it.title)}"><span aria-hidden="true">${text(str(it.initials).trim() || initials(it.title))}</span>${badge}</button>`;
+    const links = [`<button type="button" class="project__more" data-details="${id}">${text(p.detailsLabel || 'See details')}</button>`];
     if (str(it.liveUrl).trim()) links.push(`<a href="${url(it.liveUrl)}"${ext(it.liveUrl)} class="is-live">Live demo ↗</a>`);
     if (str(it.codeUrl).trim()) links.push(`<a href="${url(it.codeUrl)}"${ext(it.codeUrl)}>Code ↗</a>`);
-    if (!links.length && str(it.privateNote).trim()) links.push(`<span class="project__private">${text(it.privateNote)}</span>`);
+    if (links.length === 1 && str(it.privateNote).trim()) links.push(`<span class="project__private">${text(it.privateNote)}</span>`);
     return `      <article class="project reveal" data-cat="${attr(str(it.categories).trim() || 'other')}"${delay(i + 2)}>
         ${img}
         <div class="project__body">
@@ -496,6 +607,7 @@ ${sections}
 </main>
 
 ${footer(c)}
+${detailsDialogs(c.projects)}
 
 <script src="js/main.js"></script>
 </body>

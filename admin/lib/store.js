@@ -10,11 +10,14 @@ const { render } = require('./render');
 const MAX_BACKUPS = 30;
 const IMAGE_EXT = new Set(['.jpg', '.jpeg', '.png', '.webp', '.gif', '.svg', '.avif']);
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
+const VIDEO_EXT = new Set(['.mp4', '.webm']);
+const MAX_VIDEO_BYTES = 40 * 1024 * 1024; // GitHub refuses files over 100 MB; keep videos short
 
 function create(root) {
   const contentFile = path.join(root, 'data', 'content.json');
   const indexFile = path.join(root, 'index.html');
   const imagesDir = path.join(root, 'images');
+  const videosDir = path.join(root, 'videos');
   const backupsDir = path.join(root, '.admin', 'backups');
 
   const writeAtomic = (file, data) => {
@@ -110,6 +113,21 @@ function create(root) {
     return { name: file, path: `images/${file}` };
   }
 
+  /** Project videos go to /videos (MP4 or WebM, up to 40 MB). */
+  function saveVideo(name, dataUrl) {
+    const m = /^data:([\w/+.-]+);base64,(.+)$/s.exec(String(dataUrl || ''));
+    if (!m) throw new Error('The upload is not a valid file.');
+    const { base, ext } = cleanName(String(name || 'video.mp4'));
+    if (!VIDEO_EXT.has(ext)) throw new Error('Only MP4 or WebM videos are allowed.');
+    const buf = Buffer.from(m[2], 'base64');
+    if (buf.length > MAX_VIDEO_BYTES) throw new Error('Video is larger than 40 MB. Upload it to YouTube and paste the link instead.');
+    fs.mkdirSync(videosDir, { recursive: true });
+    let file = `${base}${ext}`;
+    for (let i = 2; fs.existsSync(path.join(videosDir, file)); i++) file = `${base}-${i}${ext}`;
+    fs.writeFileSync(path.join(videosDir, file), buf);
+    return { name: file, path: `videos/${file}` };
+  }
+
   function deleteImage(name) {
     const file = path.basename(String(name));
     if (file !== name || !IMAGE_EXT.has(path.extname(file).toLowerCase())) throw new Error('Bad file name.');
@@ -131,7 +149,7 @@ function create(root) {
 
   return {
     load, save, buildSite, listBackups, restoreBackup,
-    listImages, saveImage, deleteImage, imageUsage, preview: c => render(c, { preview: true }),
+    listImages, saveImage, saveVideo, deleteImage, imageUsage, preview: c => render(c, { preview: true }),
   };
 }
 

@@ -40,7 +40,7 @@ app.use((req, res, next) => {
 /* ---------------- public site ---------------- */
 
 app.get(['/', '/index.html'], (req, res) => res.sendFile(path.join(ROOT, 'index.html')));
-for (const dir of ['css', 'js', 'images']) app.use(`/${dir}`, express.static(path.join(ROOT, dir)));
+for (const dir of ['css', 'js', 'images', 'videos']) app.use(`/${dir}`, express.static(path.join(ROOT, dir)));
 
 /* ---------------- admin panel ---------------- */
 
@@ -81,6 +81,21 @@ app.post('/api/public/messages', messageCors, express.json({ limit: '20kb' }), m
 });
 
 /* ---------------- API ---------------- */
+
+// Video upload: its own route, because videos are bigger than the 15 MB limit of the other calls.
+app.post('/api/videos', (req, res, next) => {
+  res.set('Cache-Control', 'no-store');
+  if (req.get('X-Admin') !== '1') return res.status(403).json({ error: 'Forbidden' });
+  if (!auth.isLoggedIn(req)) return res.status(401).json({ error: 'Please log in.' });
+  next();
+}, express.json({ limit: '60mb' }), (req, res) => {
+  try {
+    const { name, data } = req.body || {};
+    const saved = store.saveVideo(name, data);
+    git.schedule('videos');
+    res.json(saved);
+  } catch (e) { res.status(400).json({ error: e.message || String(e) }); }
+});
 
 const api = express.Router();
 api.use(express.json({ limit: '15mb' }));

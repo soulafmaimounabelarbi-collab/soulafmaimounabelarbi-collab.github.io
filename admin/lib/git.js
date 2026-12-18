@@ -7,9 +7,11 @@
  * within a few seconds become one commit, and publishes run one at a time.
  */
 const { execFile } = require('child_process');
+const fs = require('fs');
+const path = require('path');
 
 // Only these paths are ever committed from the admin panel.
-const SITE_PATHS = ['index.html', 'data', 'images', 'css', 'js'];
+const SITE_PATHS = ['index.html', 'data', 'images', 'videos', 'css', 'js'];
 
 function create(root) {
   const git = (...args) => new Promise(resolve => {
@@ -44,7 +46,10 @@ function create(root) {
     const msg = String(message || '').trim().slice(0, 200) || 'Update portfolio content';
 
     if (st.changes.length) {
-      const add = await git('add', '--', ...SITE_PATHS);
+      // git add fails on a path that is neither on disk nor tracked (e.g. no videos/ folder yet)
+      const tracked = (await git('ls-files', '--', ...SITE_PATHS)).out.split('\n').map(f => f.split('/')[0]);
+      const paths = SITE_PATHS.filter(p => fs.existsSync(path.join(root, p)) || tracked.includes(p));
+      const add = await git('add', '--', ...paths);
       if (!add.ok) throw new Error(add.err);
       const commit = await git('commit', '-m', msg);
       if (!commit.ok) throw new Error(commit.err || commit.out);

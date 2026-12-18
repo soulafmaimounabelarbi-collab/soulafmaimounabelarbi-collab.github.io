@@ -6,7 +6,7 @@
  */
 const crypto = require('crypto');
 
-const LIMITS = { title: 120, description: 1200, tags: 200, categories: 120, initials: 3, image: 300, codeUrl: 500, liveUrl: 500, privateNote: 120 };
+const LIMITS = { title: 120, description: 1200, details: 4000, tags: 200, categories: 120, initials: 3, image: 300, codeUrl: 500, liveUrl: 500, privateNote: 120, caption: 200, video: 500, gallery: 24 };
 
 function create(store) {
   const newId = () => crypto.randomBytes(5).toString('hex');
@@ -41,6 +41,28 @@ function create(store) {
     return p;
   }
 
+  /** Video: a web address (YouTube, Vimeo, an .mp4 link) or a file from the videos folder. */
+  function checkVideo(v) {
+    const p = str(v, LIMITS.video);
+    if (!p) return '';
+    if (/^https?:\/\/[^\s]+$/i.test(p)) return p;
+    if (!/^videos\/[\w.\- ()]+\.(mp4|webm)$/i.test(p)) throw new Error('Video must be a YouTube or Vimeo link, or an MP4/WebM file from the videos folder.');
+    return p;
+  }
+
+  /** Gallery: up to 24 { image, caption } items; rows without an image are dropped. */
+  function checkGallery(v) {
+    const rows = Array.isArray(v) ? v : [];
+    const out = rows
+      .map(r => (r && typeof r === 'object' ? { image: checkImage(r.image), caption: str(r.caption, LIMITS.caption) } : null))
+      .filter(r => r && r.image);
+    if (out.length > LIMITS.gallery) throw new Error(`A gallery can hold up to ${LIMITS.gallery} images.`);
+    return out;
+  }
+
+  // like str() but keeps line breaks (for the longer "details" text)
+  const multiline = (v, max) => String(v === undefined || v === null ? '' : v).replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(0, max);
+
   /** Clean and validate a project coming from the admin form. */
   function clean(data, base = {}) {
     const d = { ...base, ...(data && typeof data === 'object' ? data : {}) };
@@ -56,6 +78,9 @@ function create(store) {
       codeUrl: checkUrl(d.codeUrl, 'Code link'),
       liveUrl: checkUrl(d.liveUrl, 'Live demo link'),
       privateNote: str(d.privateNote, LIMITS.privateNote),
+      details: multiline(d.details, LIMITS.details),
+      gallery: checkGallery(d.gallery),
+      video: checkVideo(d.video),
     };
     if (!out.title) throw new Error('Please give the project a title.');
     if (!out.categories) out.categories = 'web';

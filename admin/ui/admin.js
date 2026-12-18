@@ -359,6 +359,9 @@
       case 'image':
         control = imageField(id, obj[key], set);
         break;
+      case 'video':
+        control = videoField(id, obj[key], set);
+        break;
       case 'strings':
         if (!Array.isArray(obj[key])) obj[key] = [];
         control = stringsField(def, obj[key], () => { onEdit(); onChange && onChange(); });
@@ -516,6 +519,41 @@
       const blob = await new Promise(r => canvas.toBlob(r, file.type, 0.86));
       return blob && blob.size < file.size ? blob : file;
     } catch { return file; }
+  }
+
+  /** A YouTube / Vimeo link, or an MP4/WebM uploaded to /videos. */
+  function videoField(id, value, set) {
+    const input = h('input', { id, type: 'text', value: value || '', placeholder: 'https://youtu.be/…  or  videos/demo.mp4', spellcheck: 'false' });
+    input.addEventListener('input', () => set(input.value.trim()));
+    const file = h('input', { type: 'file', accept: 'video/mp4,video/webm', hidden: true });
+    const btn = h('button.btn.btn--ghost.btn--sm', { type: 'button', on: { click: () => file.click() } }, 'Upload video');
+    file.addEventListener('change', async () => {
+      const f = file.files[0];
+      if (!f) return;
+      if (f.size > 40 * 1024 * 1024) { toast('Video is larger than 40 MB. Upload it to YouTube and paste the link.', 'err'); return; }
+      btn.disabled = true; btn.textContent = 'Uploading…';
+      try {
+        const data = await new Promise((res, rej) => {
+          const r = new FileReader();
+          r.onload = () => res(r.result);
+          r.onerror = () => rej(new Error('Could not read the file.'));
+          r.readAsDataURL(f);
+        });
+        const r = await fetch('/api/videos', {
+          method: 'POST', credentials: 'same-origin',
+          headers: { 'X-Admin': '1', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: f.name, data }),
+        });
+        const out = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(out.error || r.statusText);
+        input.value = out.path; set(out.path);
+        toast(`Uploaded ${out.name}. Save the project to use it.`);
+        kickSync();
+      } catch (err) { toast(err.message, 'err'); }
+      btn.disabled = false; btn.textContent = 'Upload video';
+      file.value = '';
+    });
+    return h('div.img-field__row', {}, input, btn, file);
   }
 
   async function uploadFile(file) {

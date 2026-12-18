@@ -205,6 +205,8 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 .img-field__thumb img { width: 100%; height: 100%; object-fit: contain; background: var(--cream-3); }
 .img-field__side { flex: 1; display: grid; gap: 8px; min-width: 0; }
 .img-field__btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.img-field__row { display: flex; gap: 8px; align-items: center; }
+.img-field__row input[type=text] { flex: 1; min-width: 0; }
 
 /* gallery */
 .drop {
