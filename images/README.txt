@@ -18,6 +18,7 @@ Project screenshots (taken by running each project locally, with demo data only)
   deepfake-detector.jpg   Deepfake Detector home page
   scratch-course.jpg      Scratch course landing page
   quantum-club.jpg        Quantum Code Club home page
+  hotel-booking.jpg       Hotel Booking API card: LuxStay home page
 
 "See details" galleries (1280x800, captured the same way, public pages only):
   quantum-club-*.jpg      sections of the club site (Team, Gallery and the
@@ -26,6 +27,8 @@ Project screenshots (taken by running each project locally, with demo data only)
   scratch-course-*.jpg    landing page sections (the sample students board is
                           left out: it lists children with parents' phones)
   hotel-booking-*.jpg     LuxStay front-end pages (the API needs MySQL)
+  hotel-booking-api.jpg   Hotel Booking API endpoint map and database diagram,
+  hotel-booking-database.jpg  drawn from the project's route files and schema.sql
   dirassa-*.jpg           home sections, enrollment form, sign-in pages
   idea-cafe-*.jpg         home sections and sign-in
   clubdz-*.jpg            light-theme home and sign-in

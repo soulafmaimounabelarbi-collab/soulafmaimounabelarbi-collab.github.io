@@ -451,23 +451,27 @@
         "tags": "Node.js · Express · MySQL · JWT",
         "categories": "backend",
         "initials": "HB",
-        "image": "",
+        "image": "images/hotel-booking.jpg",
         "codeUrl": "",
         "liveUrl": "",
         "privateNote": "🔒 Private repo",
         "id": "ee8f87ac70",
         "gallery": [
           {
-            "image": "images/hotel-booking-home.jpg",
-            "caption": "Home page with hotel search"
+            "image": "images/hotel-booking-api.jpg",
+            "caption": "REST endpoints and who can call them"
+          },
+          {
+            "image": "images/hotel-booking-database.jpg",
+            "caption": "MySQL database: 9 tables and their links"
           },
           {
             "image": "images/hotel-booking-home-3.jpg",
-            "caption": "Why choose LuxStay"
+            "caption": "LuxStay front end: why choose LuxStay"
           },
           {
             "image": "images/hotel-booking-browse.jpg",
-            "caption": "Browse and filter hotels"
+            "caption": "LuxStay front end: browse and filter hotels"
           }
         ],
         "details": "",
