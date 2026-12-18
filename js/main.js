@@ -116,6 +116,8 @@ document.querySelectorAll('.msg__form').forEach(form => {
     }
     btn.disabled = true;
     say('Sending…');
+    // the email service can take up to a minute: tell the visitor it is still working
+    const slow = setTimeout(() => say('Still sending… this can take up to a minute, please keep this page open.'), 6000);
     try {
       const res = await fetch(endpoint, {
         method: 'POST',
@@ -131,6 +133,7 @@ document.querySelectorAll('.msg__form').forEach(form => {
       const reason = err.message && err.message !== 'failed' && !/fetch|network/i.test(err.message) ? err.message + ' ' : '';
       say(reason + (form.dataset.err || 'The message could not be sent.'), 'err');
     }
+    clearTimeout(slow);
     btn.disabled = false;
   });
 });
