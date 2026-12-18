@@ -84,6 +84,13 @@ function videoInfo(v) {
 /** Blank lines split the "details" text into paragraphs. */
 const paras = v => str(v).split(/\n\s*\n/).map(s => s.trim()).filter(Boolean).map(s => `<p>${rich(s)}</p>`).join('');
 
+/** All videos of a project: the "videos" list, plus an older single "video" field if present. */
+function videoList(obj) {
+  const rows = list(obj.videos).filter(r => r && str(r.video).trim()).map(r => ({ video: r.video, caption: r.caption }));
+  if (str(obj.video).trim() && !rows.some(r => r.video === obj.video)) rows.unshift({ video: obj.video, caption: '' });
+  return rows.map(r => { const v = videoInfo(r.video); return v && { ...v, caption: str(r.caption) }; }).filter(Boolean);
+}
+
 /** Main image first, then the gallery (without repeating the main image). */
 function slides(main, mainCaption, gallery) {
   const out = [];
@@ -104,7 +111,7 @@ function projectDetails(p, num) {
       id: 'featured', num: '01', title: str(f.name), sub: str(f.nameAr), tags: str(f.tags),
       html: `<p>${rich(f.description)}</p>${paras(f.details)}`,
       bullets: list(f.bullets).map(rich),
-      images: imgs, video: videoInfo(f.video),
+      images: imgs, videos: videoList(f),
       links: str(f.linkUrl).trim() ? [{ href: safeUrl(f.linkUrl), label: str(f.linkLabel || 'View project ↗'), live: true }] : [],
       note: '',
     });
@@ -117,7 +124,7 @@ function projectDetails(p, num) {
       id: str(it.id) || `p${i}`, num: String(num + i).padStart(2, '0'), title: str(it.title), sub: '', tags: str(it.tags),
       html: `<p>${rich(it.description)}</p>${paras(it.details)}`,
       bullets: [],
-      images: slides(it.image, '', it.gallery), video: videoInfo(it.video),
+      images: slides(it.image, '', it.gallery), videos: videoList(it),
       links, note: links.length ? '' : str(it.privateNote),
     });
   });
@@ -390,7 +397,8 @@ ${filters.map((x, i) => `      <button type="button" class="filter${i ? '' : ' i
     const n = String(num + i).padStart(2, '0');
     const id = attr(str(it.id) || `p${i}`);
     const nImages = slides(it.image, '', it.gallery).length;
-    const what = [nImages > 1 ? `${nImages} images` : '', videoInfo(it.video) ? '▶ video' : ''].filter(Boolean);
+    const nVideos = videoList(it).length;
+    const what = [nImages > 1 ? `${nImages} images` : '', nVideos ? `▶ ${nVideos > 1 ? `${nVideos} videos` : 'video'}` : ''].filter(Boolean);
     const badge = what.length ? `<span class="project__count">${what.join(' · ')}</span>` : '';
     const img = str(it.image).trim()
       ? `<button type="button" class="project__img ph" data-details="${id}" aria-label="See details: ${attr(it.title)}"><img src="${url(it.image)}" alt="${attr(it.title)}" onerror="this.remove()">${badge}</button>`

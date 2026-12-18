@@ -50,7 +50,7 @@ Edit them in **Projects → Edit** under *"See details" window* (or, for El Moya
 | --- | --- |
 | More about the project | Longer text. Leave an empty line between paragraphs |
 | Gallery | Images with a caption, in order. Upload or pick them like any image |
-| Video | A YouTube or Vimeo link, or **Upload video** (MP4/WebM up to 40 MB, saved in `videos/`) |
+| Videos | Up to 6, each with a title (e.g. "Desktop app", "Mobile app"). A YouTube or Vimeo link, or **Upload video** (MP4/WebM up to 40 MB, saved in `videos/`). Several videos show side by side |
 
 Keep uploaded videos short (under a minute, a few MB): they are stored in the GitHub repository. For longer videos, upload to YouTube and paste the link.
 

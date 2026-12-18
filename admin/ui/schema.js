@@ -162,7 +162,15 @@ window.SCHEMA = [
         ],
         blank: { image: '', caption: '' },
       },
-      { key: 'projects.featured.video', type: 'video', label: '"See details": video (optional)', hint: 'A YouTube or Vimeo link, or upload an MP4 (up to 40 MB).' },
+      {
+        key: 'projects.featured.videos', type: 'list', label: '"See details": videos', itemLabel: 'caption', addLabel: 'Add video',
+        hint: 'Up to 6. A YouTube or Vimeo link, or upload an MP4 (up to 40 MB), with a title such as "Desktop app" or "Mobile app".',
+        fields: [
+          { key: 'video', type: 'video', label: 'Video' },
+          { key: 'caption', type: 'text', label: 'Title' },
+        ],
+        blank: { video: '', caption: '' },
+      },
       { key: 'projects.detailsLabel', type: 'text', label: 'Text of the "See details" buttons', hint: 'Leave empty for "See details".' },
       { type: 'heading', label: 'Filter buttons' },
       {
@@ -200,9 +208,17 @@ window.SCHEMA = [
             ],
             blank: { image: '', caption: '' },
           },
-          { key: 'video', type: 'video', label: 'Video (optional)', hint: 'A YouTube or Vimeo link, or upload an MP4 (up to 40 MB).' },
+          {
+            key: 'videos', type: 'list', label: 'Videos', itemLabel: 'caption', addLabel: 'Add video',
+            hint: 'Up to 6. Each one: a YouTube or Vimeo link, or upload an MP4 (up to 40 MB), and a title such as "Desktop app" or "Mobile app".',
+            fields: [
+              { key: 'video', type: 'video', label: 'Video' },
+              { key: 'caption', type: 'text', label: 'Title', hint: 'Shown above the video. Leave empty for "Video demo".' },
+            ],
+            blank: { video: '', caption: '' },
+          },
         ],
-        blank: { visible: true, title: 'New project', description: '', tags: '', categories: 'web', initials: '', image: '', codeUrl: '', liveUrl: '', privateNote: '', details: '', gallery: [], video: '' },
+        blank: { visible: true, title: 'New project', description: '', tags: '', categories: 'web', initials: '', image: '', codeUrl: '', liveUrl: '', privateNote: '', details: '', gallery: [], videos: [] },
       },
       { type: 'heading', label: 'Button under the projects' },
       { key: 'projects.moreLabel', type: 'text', label: 'Text', half: true },

@@ -50,6 +50,17 @@ function create(store) {
     return p;
   }
 
+  /** Videos: up to 6 { video, caption }. An older single "video" field becomes the first one. */
+  function checkVideos(list, legacy) {
+    const rows = (Array.isArray(list) ? list : [])
+      .map(r => (r && typeof r === 'object' ? { video: checkVideo(r.video), caption: str(r.caption, LIMITS.caption) } : null))
+      .filter(r => r && r.video);
+    const old = checkVideo(legacy);
+    if (old && !rows.some(r => r.video === old)) rows.unshift({ video: old, caption: '' });
+    if (rows.length > 6) throw new Error('A project can have up to 6 videos.');
+    return rows;
+  }
+
   /** Gallery: up to 24 { image, caption } items; rows without an image are dropped. */
   function checkGallery(v) {
     const rows = Array.isArray(v) ? v : [];
@@ -80,7 +91,7 @@ function create(store) {
       privateNote: str(d.privateNote, LIMITS.privateNote),
       details: multiline(d.details, LIMITS.details),
       gallery: checkGallery(d.gallery),
-      video: checkVideo(d.video),
+      videos: checkVideos(d.videos, d.video),
     };
     if (!out.title) throw new Error('Please give the project a title.');
     if (!out.categories) out.categories = 'web';

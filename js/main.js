@@ -201,24 +201,24 @@ document.querySelectorAll('.msg__form').forEach(form => {
     carousel.classList.toggle('is-empty', !n);
 
     const vbox = $('.pd__video');
-    vbox.replaceChildren();
-    const v = p.video;
-    if (v) {
-      vbox.append(el('h3', { textContent: 'Video demo' }));
+    const videos = p.videos || [];
+    vbox.replaceChildren(...videos.map((v, i) => {
+      const label = v.caption || (videos.length > 1 ? `Video ${i + 1}` : 'Video demo');
+      let player;
       if (v.kind === 'file') {
-        const video = el('video', { src: v.src, controls: true, preload: 'metadata', playsInline: true });
-        if (n) video.poster = p.images[0].src;
-        vbox.append(video);
+        player = el('video', { src: v.src, controls: true, preload: 'metadata', playsInline: true });
+        if (n && videos.length === 1) player.poster = p.images[0].src;
       } else if (v.kind === 'embed') {
-        const f = el('iframe', { src: v.src, title: `${p.title}: video`, allowFullscreen: true });
-        f.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';
-        f.referrerPolicy = 'strict-origin-when-cross-origin';
-        vbox.append(f);
+        player = el('iframe', { src: v.src, title: `${p.title}: ${label}`, allowFullscreen: true });
+        player.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+        player.referrerPolicy = 'strict-origin-when-cross-origin';
       } else {
-        vbox.append(el('a', { href: v.src, target: '_blank', rel: 'noopener', className: 'btn btn--outline btn--sm', textContent: 'Watch the video ↗' }));
+        player = el('a', { href: v.src, target: '_blank', rel: 'noopener', className: 'btn btn--outline btn--sm', textContent: 'Watch the video ↗' });
       }
-    }
-    $('.pd__grid').classList.toggle('no-video', !v);
+      return el('figure', { className: 'pd__vid' }, el('h3', { textContent: label }), player);
+    }));
+    $('.pd__grid').classList.toggle('no-video', !videos.length);
+    $('.pd__grid').classList.toggle('many-videos', videos.length > 1);
 
     const links = $('.pd__links');
     links.replaceChildren(...p.links.filter(l => l.href).map(l =>
